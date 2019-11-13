@@ -8,22 +8,22 @@ __Getting started__
 __Commands__
 
 * Getting Started ✨
-    * init 
+    * `init` 
 * Develop 🔧
     * project
-        * init
-        * ls
+        * `init`
+        * `ls`
     * env
-        * init
-        * ls
+        * `init`
+        * `ls`
     * app
-        * deploy
-        * package
-        * ls
+        * `deploy`
+        * `package`
+        * `ls`
 * Release 🚀
     * pipeline
-        * init
-        * update
+        * `init`
+        * `update`
 * Settings ⚙️
-    * version
-    * completion
+    * `version`
+    * `completion`
