@@ -29,9 +29,9 @@ After you've created an environment, you can deploy an application into it. The 
 
 #### Load Balancer Config
 
-For our load balanced webapps, we create a Listner Rule on the Application Load Balancer. This rule will match certain URL paths and forward them to our service. 
+For load balanced webapps, we create a Listner Rule on the Application Load Balancer. This rule will match certain URL paths and forward them to your service. 
 
-For example, if we have a load balancer for the ecs-cli load balancer called `ecs-cli.aws` and a _front-end_ application, we'll create a listner on the ecs-cli load balancer to match `ecs-cli.aws/front-end`, and forward requests to that URL to our service. Another service, `back-end` might have a listner on the same load balancer that forwards requests to the URL `ecs-cli.aws/back-end` to its service.
+For example, if you have a load balancer for the ecs-cli which fronts `ecs-cli.aws` and a _front-end_ application, we'll create a listner on the ecs-cli load balancer to match `ecs-cli.aws/front-end`, and forward requests to that URL to our service. Another service, _back-end_, might have a listner on the same load balancer that forwards requests to the URL `ecs-cli.aws/back-end` to its service.
 
 What these listners actually forward traffic to is our Target Group. Our Target Group knows all the running tasks (containers) in our application's service. The Target Group will pick one of these tasks and forward the request to it. 
 
