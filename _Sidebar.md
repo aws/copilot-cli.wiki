@@ -2,7 +2,7 @@ __Getting started__
 * Installation
 * Getting Started
 * Architectures
-* Infrastructure
+* [Infrastructure](Infrastructure)
 * Permissions
 
 __Commands__
