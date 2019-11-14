@@ -41,3 +41,25 @@ The final piece of the puzzle is our actual ECS Service. We provision an ECS ser
 
 Deploying your application also generates a new Task Definition - but we'll talk more about that in the manifest section. 
 
+## Project
+
+While the bulk of the infrastructure we provision is specific to an environment and application, there are some project-wide resources, as well. 
+
+![Project Infrastructure](https://user-images.githubusercontent.com/828419/68900768-603d5400-06e9-11ea-9703-4e976c283b9b.png)
+
+#### ECR Repositories
+
+ECR Repositories are regional resources which store your application images. Each application has its own ECR Repository per region in your project. 
+
+In the above diagram, the project has several environments spread across three regions. Each of those regions is provisioned with an ECR repository for every app in your project - so in this case, there are three apps. 
+
+Every time you add an app, we create an ECR Repository in every region - that way when you deploy your app, a local copy is available in that region. We do this to maintain region isolation (if one region goes down, environments not in that region won't be affected) and to reduce cross region data transfer costs.
+
+These ECR Repositories all live within your project's account (not the environment accounts) - and have policies which allow your environment accounts to pull from them. 
+
+#### Release Infrastructure
+
+For every region represented in your project, we create a KMS Key and an S3 bucket. These resources are used by CodePipeline to facilitate cross region and cross account deployments. All Pipelines in your project share these same resources.
+
+Similar to the ECR Repositories, the S3 bucket and KMS keys have policies which allow for all of your environments, even in other accounts, to read encrypted deployment artifacts. This makes your cross-account, cross-region CodePipelines possible. 
+
