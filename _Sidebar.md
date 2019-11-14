@@ -1,11 +1,11 @@
 __Getting started__
 * Installation
 * Getting Started
-    * Pipelines
-    * Manifests
 * Architectures
 * [Infrastructure](Infrastructure)
 * Permissions
+* Pipelines
+* Manifests
 
 
 __Commands__
