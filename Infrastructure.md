@@ -25,7 +25,7 @@ Optionally, when you set up a project, you can provide a domain name that you ow
 
 After you've created an environment, you can deploy an application into it. The application stack contains the actual ECS service for your app as well as all the configuration to get requests from your existing load balancer (set up by the environment) to your service. 
 
-![App load balanced webapp infrastructure](https://user-images.githubusercontent.com/828419/68887315-a2f13300-06cd-11ea-8d8f-4c2ac44cea9c.png)
+![Loadbalanced Webapp](https://user-images.githubusercontent.com/879348/69385723-20d8af80-0c75-11ea-9521-ddd361a0cf64.png)
 
 #### Load Balancer Config
 
