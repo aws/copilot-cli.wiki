@@ -6,14 +6,14 @@ When you create your applications, you deploy them to a particular environment. 
 
 When you create a new environment, through `archer env init` (or through the first `app init` experience), we'll set up an environment for you. The basic infrastructure of an environment looks like this:
 
-![Environment Stack](https://user-images.githubusercontent.com/828419/68814611-20fdfd00-062e-11ea-998c-16b0fae633ed.png)
+![Environment Diagram](https://user-images.githubusercontent.com/879348/69382783-ca677300-0c6c-11ea-9bb6-13e2fd27b75c.png)
 
 
 #### VPC and Networking
 
 Each environment gets its own multi-AZ VPC. Your VPC is the network boundary of your environment, allowing the traffic you expect in and out, and blocking the rest. The VPCs we create are spread across two availability zones to help balance availability and cost - with each AZ getting a public and private subnet. 
 
-We partition your VPC into a public and private subnet. When we launch your applications, we launch them into your private subnet so that they can't be reached from the internet, unless through your load balancer. In order to route traffic from your private subnets to the internet (when your service makes a request, for example), we also spin up a NAT Gateway and Elastic IP. 
+We partition your VPC into public and private subnets. Currently, your applications are launched in the public subnets but can only be reached through your load balancer. In the future, as we add new application types, you can expect applications that are launched in the private subnets.
 
 #### Load Balancers and DNS
 
