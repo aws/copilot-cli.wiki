@@ -13,7 +13,7 @@ When you create a new environment, through `archer env init` (or through the fir
 
 Each environment gets its own multi-AZ VPC. Your VPC is the network boundary of your environment, allowing the traffic you expect in and out, and blocking the rest. The VPCs we create are spread across two availability zones to help balance availability and cost - with each AZ getting a public and private subnet. 
 
-We partition your VPC into public and private subnets. Currently, your applications are launched in the public subnets but can only be reached through your load balancer. In the future, as we add new application types, you can expect applications that are launched in the private subnets.
+Currently, your applications are launched in the public subnets but can only be reached through your load balancer. In the future, as we add new application types, you can expect applications that are launched in the private subnets.
 
 #### Load Balancers and DNS
 
