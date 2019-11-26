@@ -8,8 +8,12 @@ To deploy your app in one command, just run:
 
 ```
 git clone git@github.com:kohidave/demo-dockerapp.git demo-app &&\ 
-cd demo-app &&\ 
-ecs-preview init --project demo --app api --app-type 'Load Balanced Web App' -d './Dockerfile' --deploy
+cd demo-app &&                       \ 
+ecs-preview init --project demo      \
+  --app api                          \
+  --app-type 'Load Balanced Web App' \
+  --dockerfile './Dockerfile'        \ 
+  --deploy
 ```
 
 
