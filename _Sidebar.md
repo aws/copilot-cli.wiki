@@ -1,6 +1,6 @@
 __Getting started__
 * Installation
-* Getting Started
+* [Getting Started](Getting-Started)
 * App Types
 * [Infrastructure](Infrastructure)
 * Permissions
