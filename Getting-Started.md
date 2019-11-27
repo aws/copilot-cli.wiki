@@ -22,7 +22,7 @@ ecs-preview init --project demo      \
 To get started with a sample app, you can follow the instructions below:
 
 #### Step 1: Configure your credentials
-The ECS CLI uses [profiles](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html) to connect with your AWS account - so before you get started make sure to run `aws configure`. This will set up a default profile, which the ECS CLI will use to manage your project and applications. 
+The ECS CLI uses [profiles](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html) to connect with your AWS account, so before you get started make sure to run `aws configure`. This will set up a default profile, which the ECS CLI will use to manage your project and applications. 
 
 `aws configure`
    
@@ -36,10 +36,10 @@ Now that you've got some awesome code, what better to do next than deploy it? We
 
 `ecs-preview init`
 
-You'll be prompted to enter the name of a project - `demo` is a good choice. Your project is a collection of all your related apps and the environments you run those apps in. We'll talk more about that later.
+You'll be prompted to enter the name of a project--`demo` is a good choice. Your project is a collection of all your related apps and the environments you run those apps in. We'll talk more about that later.
 
 #### Step 4: Set up your app
-Rather than require you to manually configure exactly which resources you need, what type of LoadBalancer or which VPC configuration to choose, you can tell us the _kind_ of app you're building. In our case, we're building a simple Flask app which serves a small API - so let's select a `Load Balanced Web App`. 
+Rather than require you to manually configure exactly which resources you need, what type of LoadBalancer or which VPC configuration to choose, you can tell us the _kind_ of app you're building. In our case, we're building a simple Flask app which serves a small API--so let's select a `Load Balanced Web App`. 
 
 After that, you'll be prompted to enter an app name and select a Dockerfile. Let's call your app `api`. 
 
