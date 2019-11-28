@@ -19,10 +19,6 @@ ecs-preview init --project demo      \
 
 ## Deploying, step by step
 
-![Step By Step Setup](https://user-images.githubusercontent.com/828419/69770895-91813f80-113f-11ea-8be9-60df6c2bf3fc.gif)
-
-> A sped up view of setting up a hello-world project and a front-end app
-
 To get started with a sample app, you can follow the instructions below:
 
 #### Step 1: Configure your credentials
@@ -49,3 +45,6 @@ After that, you'll be prompted to enter an app name and select a Dockerfile. Let
 
 Once you press "Enter," the ECS CLI will spin up some resources that it needs to be able to create ECR repositories, S3 buckets and KMS keys. Once that's completed, you'll be asked if you'd like to deploy to a test environment. If you select "yes," the ECS CLI will create a test environment and deploy your container to it. 
 
+![Step By Step Setup](https://user-images.githubusercontent.com/828419/69770895-91813f80-113f-11ea-8be9-60df6c2bf3fc.gif)
+
+> A sped up view of setting up a hello-world project and a front-end app
