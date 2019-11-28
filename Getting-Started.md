@@ -1,4 +1,4 @@
-The ECS CLI is a tool to help you create, develop and manage your containerized apps on ECS. To get started, all you need is an AWS account, a Dockerfile, and the AWS CLI and ECS CLI installed. 
+The ECS CLI is a tool to help you create, develop and manage your containerized apps on ECS. To get started, all you need is an AWS account, a Dockerfile, and the AWS CLI and ECS CLI v2 installed. 
 
 ## Deploying in one command
 
@@ -18,6 +18,10 @@ ecs-preview init --project demo      \
 
 
 ## Deploying, step by step
+
+![Step By Step Setup](https://user-images.githubusercontent.com/828419/69770895-91813f80-113f-11ea-8be9-60df6c2bf3fc.gif)
+
+> A sped up view of setting up a hello-world project and a front-end app
 
 To get started with a sample app, you can follow the instructions below:
 
