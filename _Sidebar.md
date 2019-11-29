@@ -2,6 +2,7 @@ __Getting started__
 * Installation
 * [Getting Started](Getting-Started)
 * App Types
+* [Manifests](Manifests)
 * [Infrastructure](Infrastructure)
 * Permissions
 * Pipelines
