@@ -7,7 +7,7 @@ Make sure you have the AWS command line tool installed and have already run `aws
 To deploy your app in one command, just run:
 
 ```
-git clone git@github.com:kohidave/demo-dockerapp.git demo-app &&\ 
+git clone git@github.com:aws-samples/amazon-ecs-cli-sample-app.git demo-app &&\ 
 cd demo-app &&                       \ 
 ecs-preview init --project demo      \
   --app api                          \
