@@ -23,8 +23,8 @@ Want to learn more about CodePipeline? Check out their [getting started docs](ht
 ## Creating a Pipeline in 3 steps
 Creating a Pipeline only requires three steps:
 
-1. Preparing the pipeline structure
-2. Committing the generated `buildspec.yml`
+1. Preparing the pipeline structure.
+2. Committing the generated `buildspec.yml`.
 3. Creating the actual CodePipeline. 
 
 Follow the three steps below, from your workspace root:
