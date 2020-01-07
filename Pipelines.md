@@ -6,7 +6,7 @@ In this section, we'll talk about using the ECS CLI to set up a CodePipeline whi
 
 I won't get too philosophical about releasing software, but what's the point of having a release pipeline? With `ecs app deploy` you can deploy your app directly from your computer to ECS, why add a middleman? That's a great question. For some projects, manually using `app deploy` is enough, but as your release process gets more complicated (as you add more environments or add automated testing for example) you want to offload the boring work of repeatably orchestrating that process to a service. Having two services, each having two environments (test and production, say) and wanting to run integration tests after you deploy to your test environment becomes surprisingly cumbersome to do by hand.
 
-Using an automated release tool like CodePipeline helps make your release manageable. Even if your release isn't particularly complicated, knowing that you can just `git push` to deploy your change always feels a little magical 🌈
+Using an automated release tool like CodePipeline helps make your release manageable. Even if your release isn't particularly complicated, knowing that you can just `git push` to deploy your change always feels a little magical 🌈.
 
 ## Pipeline structure 
 
@@ -23,9 +23,9 @@ Want to learn more about CodePipeline? Check out their [getting started docs](ht
 ## Creating a Pipeline in 3 steps
 Creating a Pipeline only requires three steps:
 
-1. Preparing the Pipeline
-2. Committing the generated `buildpsec.yml`
-3. Creating the actual Pipeline. 
+1. Preparing the pipeline structure
+2. Committing the generated `buildspec.yml`
+3. Creating the actual CodePipeline. 
 
 Follow the three steps below, from your workspace root:
 
@@ -35,7 +35,7 @@ git add ecs-project/buildspec.yml && git commit -m "Adding Pipeline Buildspec" &
 ecs pipeline update
 ```
 
-✨ And you'll have a new Pipeline configured in your project account. Want to understand a little bit more what's going on? Read on!
+✨ And you'll have a new pipeline configured in your project account. Want to understand a little bit more what's going on? Read on!
 
 ## Setting up a Pipeline, step by step
 
