@@ -110,5 +110,13 @@ This parses your `pipeline.yml`, creates a CodePipeline in the same account and 
 ![Your completed CodePipeline](https://user-images.githubusercontent.com/828419/71861318-c7083980-30aa-11ea-80bb-4bea25bf5d04.png)
 
 
+## FAQ
+
+1. How do I add integration tests to my environments?
+2. How do I add manual blockers?
+3. Can I have one Pipeline per app?
+4. Can I have one Pipeline with multiple apps?
+5. Can I use a source provider other than GitHub?
+6. Will the Pipeline work with environments in different accounts and regions?
 
 
