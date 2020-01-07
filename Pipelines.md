@@ -41,13 +41,13 @@ $ ecs pipeline update
 
 __Step 1: Configuring your Pipeline__
 
-Pipeline configurations are created at a workspace level. If your workspace has a single application, then your pipeline will be triggered only for that application. However, if you have multiple applications in a workspace then it will build all the applications in the workspace. To start setting up a pipeline, `cd` into your app(s)'s workspace and run:
+Pipeline configurations are created at a workspace level. If your workspace has a single application then your pipeline will be triggered only for that application. However, if you have multiple applications in a workspace then it will build all the applications in the workspace. To start setting up a pipeline, `cd` into your app(s)'s workspace and run:
 
  `$ ecs pipeline init`
 
-This won't create your pipeline, but it will create some local files that will be used when creating your Pipeline. 
+This won't create your pipeline, but it will create some local files that will be used when creating your pipeline. 
 
-* __Release order__: You'll be prompted for environments you want to deploy to - select them based on the order you want them to be deployed in your Pipeline (deployments happen one environment at a time). You may, for example, want to deploy to your `test` environment first, and then your `prod` environment. 
+* __Release order__: You'll be prompted for environments you want to deploy to - select them based on the order you want them to be deployed in your pipeline (deployments happen one environment at a time). You may, for example, want to deploy to your `test` environment first, and then your `prod` environment. 
 
 * __Tracking repository__: After you've selected the environments you want to deploy to, you'll be prompted to select which GitHub repository you want your CodePipeline to track. This is the repository that, when pushed to, will trigger a Pipeline execution (if the repository you're interested in doesn't show up, you can pass it in using the `--github-url` flag).
 
@@ -55,7 +55,7 @@ This won't create your pipeline, but it will create some local files that will b
 
 __Step 2: Updating the Pipeline manifest (optional)__
 
-Just like your app has a simple manifest file, so does your Pipeline. After you run `pipeline init`, two files are created, the `pipeline.yml` and `buildspec.yml`, both created in your `ecs-project` directory. If you poke in, you'll see a file that looks something like this (for an app called api-frontend with two environments, test and prod):
+Just like your app has a simple manifest file, so does your pipeline. After you run `pipeline init`, two files are created, the `pipeline.yml` and `buildspec.yml`, both created in your `ecs-project/` directory. If you poke in, you'll see a file that looks something like this (for an app called "api-frontend" with two environments, "test" and "prod"):
 
 ```yaml
 # This YAML file defines the relationship and deployment ordering of your environments.
@@ -87,24 +87,24 @@ stages:
       name: prod
 ```
 
-There are 3 main parts of this file, the name field, which is the name of your Pipeline, the source section, which details the GitHub repository and branch to track, and the stages section, which lists the environments you want this Pipeline to deploy to. You can update this any time, but you must run `ecs pipeline update` afterwards.
+There are 3 main parts of this file, the name field, which is the name of your CodePipeline, the source section, which details the GitHub repository and branch to track, and the stages section, which lists the environments you want this pipeline to deploy to. You can update this any time, but you must run `ecs pipeline update` afterwards.
 
 Typically, you'll update this file if you add new environments you want to deploy to, or want to track a different branch. 
 
 __Step 3: Updating the Buildspec (optional)__
 
-Along with the `pipeline.yml`, the init command also generated a `buildpsec.yml` file in the `ecs-project/` directory. This contains the instructions for building and publishing your app. If you want to run any additional commands, besides `docker build`, such as unit tests or style checkers, feel free to add it to the buildspec's `build` phase. 
+Along with the `pipeline.yml`, the `pipeline init` command also generated a `buildspec.yml` file in the `ecs-project/` directory. This contains the instructions for building and publishing your app. If you want to run any additional commands, besides `docker build`, such as unit tests or style checkers, feel free to add it to the buildspec's `build` phase. 
 
 When this buildspec runs, it pulls down the version of the ECS CLI which was used when you ran `pipeline init`, to ensure backwards compatibility. 
 
 
 __Step 4: Creating your Pipeline__
 
-Now that your `pipeline.yml` and `buildspec.yml` are created, check them in and push them to your GitHub repository. The `buildspec.yml` is needed for your Pipeline's build stage to run successfully. Once you've done that, to actually create your Pipeline run:
+Now that your `pipeline.yml` and `buildspec.yml` are created, check them in and push them to your GitHub repository. The `buildspec.yml` is needed for your Pipeline's build stage to run successfully. Once you've done that, to actually create your pipeline run:
 
 `ecs pipeline update` 
 
-This parses your `pipeline.yml`, creates a CodePipeline in the same account and region as your project (though it can deploy cross account and cross region) and kicks off a Pipeline execution. Log into the AWS Console to watch your Pipeline go.
+This parses your `pipeline.yml`, creates a CodePipeline in the same account and region as your project (though it can deploy cross account and cross region) and kicks off a pipeline execution. Log into the AWS Console to watch your Pipeline go.
 
 ![Your completed CodePipeline](https://user-images.githubusercontent.com/828419/71861318-c7083980-30aa-11ea-80bb-4bea25bf5d04.png)
 
