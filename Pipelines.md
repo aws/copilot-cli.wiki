@@ -118,5 +118,6 @@ This parses your `pipeline.yml`, creates a CodePipeline in the same account and 
 4. Can I have one Pipeline with multiple apps?
 5. Can I use a source provider other than GitHub?
 6. Will the Pipeline work with environments in different accounts and regions?
+7. Can I still use app deploy if I've set up a Pipeline?
 
 
