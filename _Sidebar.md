@@ -5,7 +5,7 @@ __Getting started__
 * [Manifests](Manifests)
 * [Infrastructure](Infrastructure)
 * Permissions
-* Pipelines
+* [Pipelines](Pipelines)
 
 
 
