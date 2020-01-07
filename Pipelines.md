@@ -30,9 +30,9 @@ Creating a Pipeline only requires three steps:
 Follow the three steps below, from your workspace root:
 
 ```
-ecs pipeline init
-git add ecs-project/buildspec.yml && git commit -m "Adding Pipeline Buildspec" && git push
-ecs pipeline update
+$ ecs pipeline init
+$ git add ecs-project/buildspec.yml && git commit -m "Adding Pipeline Buildspec" && git push
+$ ecs pipeline update
 ```
 
 ✨ And you'll have a new pipeline configured in your project account. Want to understand a little bit more what's going on? Read on!
@@ -41,12 +41,11 @@ ecs pipeline update
 
 __Step 1: Configuring your Pipeline__
 
-If you want to set up a Pipeline for a particular app in your project (or multiple apps in the same workspace in your project), cd into your app directory and run:
+Pipeline configurations are created at a workspace level. If your workspace has a single application, then your pipeline will be triggered only for that application. However, if you have multiple applications in a workspace then it will build all the applications in the workspace. To start setting up a pipeline, `cd` into your app(s)'s workspace and run:
 
- `ecs pipeline init`
+ `$ ecs pipeline init`
 
-This won't create your Pipeline, but it will create some local files that will be used when creating your Pipeline. 
-
+This won't create your pipeline, but it will create some local files that will be used when creating your Pipeline. 
 
 * __Release order__: You'll be prompted for environments you want to deploy to - select them based on the order you want them to be deployed in your Pipeline (deployments happen one environment at a time). You may, for example, want to deploy to your `test` environment first, and then your `prod` environment. 
 
