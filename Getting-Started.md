@@ -29,7 +29,7 @@ The ECS CLI uses [profiles](https://docs.aws.amazon.com/cli/latest/userguide/cli
 #### Step 2: Get some code 
 With the ECS CLI, you can easily deploy your containerized apps. To get you up and up and started, you can clone our simple demo app. It's just a simple Flask app and a Dockerfile that describes how to deploy it. Feel free to poke around, update things, or just play around. 
 
-`git clone git@github.com:kohidave/demo-dockerapp.git demo-app && cd demo-app`
+`git clone git@github.com:aws-samples/amazon-ecs-cli-sample-app.git demo-app && cd demo-app`
 
 #### Step 3: Set up your ECS Project
 Now that you've got some awesome code, what better to do next than deploy it? We know that most interesting containerized apps consist of more than just one single app, so the ECS CLI organizes related apps into a _project_. Running the _init_ command will walk you through setting up a project. 
