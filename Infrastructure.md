@@ -4,7 +4,7 @@ The ecs-cli spins up infrastructure on your behalf in your account to help you g
 
 When you create your applications, you deploy them to a particular environment. Each environment has its own networking stack, load balancer, and ECS Cluster. 
 
-When you create a new environment, through `archer env init` (or through the first `app init` experience), we'll set up an environment for you. The basic infrastructure of an environment looks like this:
+When you create a new environment, through `ecs-preview env init` (or through the first `ecs-preview init` experience), we'll set up an environment for you. The basic infrastructure of an environment looks like this:
 
 ![Environment Diagram](https://user-images.githubusercontent.com/879348/69382783-ca677300-0c6c-11ea-9bb6-13e2fd27b75c.png)
 
