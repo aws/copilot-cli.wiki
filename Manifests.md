@@ -17,8 +17,9 @@ image:
   port: 80
 
 http:
-  # Requests to this path will be forwarded to your service.
-  path: '*'
+  # Requests to this path will be forwarded to your service. lb-url.com/api/* will be forwarded
+  # to your service.
+  path: 'api'
 
 # Number of CPU units for the task.
 cpu: 256
