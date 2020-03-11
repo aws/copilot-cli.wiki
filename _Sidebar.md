@@ -1,4 +1,4 @@
-__Getting started__
+__ECS CLI__
 * Installation
 * [Getting Started](Getting-Started)
 * App Types
