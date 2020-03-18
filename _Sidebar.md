@@ -26,7 +26,7 @@ __Commands__
         * `init`
         * `ls`
     * app
-        * `init`
+        * [`init`](app-init-command)
         * `show`
         * `ls`
         * `logs`
