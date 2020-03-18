@@ -24,10 +24,13 @@ __Commands__
         * `init`
         * `ls`
     * app
-        * [`deploy`](app-deploy-command)
-        * `package`
+        * `init`
         * `show`
         * `ls`
+        * `logs`
+        * `package`
+        * [`deploy`](app-deploy-command)
+        * `delete`
 * Release 🚀
     * pipeline
         * `init`
