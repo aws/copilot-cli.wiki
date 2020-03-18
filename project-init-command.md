@@ -7,6 +7,7 @@ $ ecs-preview project init
 
 After you answer the questions, the CLI creates AWS Identity and Access Management roles to manage the [release infrastructure](https://github.com/aws/amazon-ecs-cli-v2/wiki/Infrastructure#release-infrastructure) for your applications. You'll also see a new sub-directory created under your working directory: `ecs-project/`. The `ecs-project` directory will hold the manifest files and additional infrastructure for your applications.
 
+Typically, you don't need to run `project init` (`init` does all the same work) unless you want to use a custom domain name. 
 ## What are the flags?
 Like all commands in the ECS CLI v2, if you don't provide required flags, we'll prompt you for all the information we need to get you going. You can skip the prompts by providing information via flags:
 ```bash
