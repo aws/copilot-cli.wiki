@@ -14,3 +14,5 @@ $ ecs-preview app deploy
 -n, --name string   Name of the application.
     --tag string    Optional. The application's image tag.
 ```
+
+## What does it look like?
