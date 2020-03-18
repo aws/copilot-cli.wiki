@@ -86,7 +86,7 @@ AdditionalResourcesPolicy:
         - "arn:aws:dynamodb:*:*:table/${Table}"
         - { Table: !Ref MyTable }
 ```
-As shown below, your ECS tasks will have the permissions that you write here.
+As shown [below](https://github.com/aws/amazon-ecs-cli-v2/wiki/Additional-AWS-Resources#how-can-my-ecs-service-have-permissions-to-the-addon), your ECS tasks will have the permissions that you write here.
 
 We recommend following [Amazon IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html ) while defining AWS Managed Policies for the additional resources, including:
 * [Grant least privilege](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-... ) to the policies defined in your addons/ directory.
