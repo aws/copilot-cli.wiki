@@ -4,7 +4,7 @@ $ ecs-preview app delete
 
 ## What does it do?
 
-`ecs-preview app delete` deletes an application from your project.
+`ecs-preview app delete` deletes an application from your project, including all your app resources as well as your local app repository.
 
 ## What are the flags?
 
