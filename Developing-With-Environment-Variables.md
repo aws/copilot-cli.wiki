@@ -52,5 +52,9 @@ environments:
       LOG_LEVEL: info
 ```
 
+Here's a quick guide showing you how to add environment variables to your app by editing the manifest 👇
+![Editing the manifest to add env vars](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/env-vars-edit.svg?sanitize=true)
+
 ## How do I know name of my infrastructure?
 
+🚧_to be added_
