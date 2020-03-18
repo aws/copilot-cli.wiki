@@ -8,7 +8,7 @@ __ECS CLI__
 * [Pipelines](Pipelines)
 
 __Developing__
-* [Environment Variables](https://github.com/aws/amazon-ecs-cli-v2/wiki/Developing-With-Environment-Variables)
+* [Environment Vars](https://github.com/aws/amazon-ecs-cli-v2/wiki/Developing-With-Environment-Variables)
 
 __Commands__
 
