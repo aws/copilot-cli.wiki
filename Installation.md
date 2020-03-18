@@ -5,4 +5,4 @@ In the meantime, to install, copy and paste the command into your terminal.
 | Platform | Command to install |
 |---------|---------
 | macOS | `curl -Lo /usr/local/bin/ecs-preview https://github.com/aws/amazon-ecs-cli-v2/releases/download/v0.0.7/ecs-preview-darwin-v0.0.7 && chmod +x /usr/local/bin/ecs-preview && ecs-preview --help` |
-| Linux | `curl -Lo /usr/local/bin/ecs-preview https://github.com/aws/amazon-ecs-cli-v2/releases/download/v0.0.6/ecs-preview-linux-v0.0.7 && chmod +x /usr/local/bin/ecs-preview && ecs-preview --help` |
+| Linux | `curl -Lo /usr/local/bin/ecs-preview https://github.com/aws/amazon-ecs-cli-v2/releases/download/v0.0.7/ecs-preview-linux-v0.0.7 && chmod +x /usr/local/bin/ecs-preview && ecs-preview --help` |
