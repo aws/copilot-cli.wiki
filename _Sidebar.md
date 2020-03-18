@@ -15,7 +15,7 @@ __Commands__
     * [`init`](init-command)
 * Develop 🔧
     * project
-        * `init`
+        * [`init`](project-init-command)
         * `ls`
     * env
         * `init`
