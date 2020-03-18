@@ -31,7 +31,7 @@ By default, the ECS CLI v2 passes in some default environment variables for your
 
 ## How do I add my own Environment Variables?
 
-Adding your own environment is easy. You can add them directly to your manifest in the `variables` section. The following snippet will pass a environment variable called `LOG_LEVEL` to your application, with the value set to `debug`. 
+Adding your own environment is easy. You can add them directly to your [manifest](Manifests) in the `variables` section. The following snippet will pass a environment variable called `LOG_LEVEL` to your application, with the value set to `debug`. 
 
 ```yaml
 # in ecs-project/{app name}/manifest.yml 
