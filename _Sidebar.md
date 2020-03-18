@@ -20,6 +20,8 @@ __Commands__
     * project
         * [`init`](project-init-command)
         * [`ls`](project-ls-command)
+        * [`show`](project-show-command)
+        * [`delete`](project-delete-command)
     * env
         * `init`
         * `ls`
