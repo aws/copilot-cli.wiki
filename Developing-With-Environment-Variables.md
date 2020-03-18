@@ -39,7 +39,7 @@ variables:
   LOG_LEVEL: debug
 ```
 
-You can also pass in a specific value for an environment variable based on the environment. We'll follow the same example as above, by setting the log level, but overwriting the value to be `info` in our production environment.
+You can also pass in a specific value for an environment variable based on the environment. We'll follow the same example as above, by setting the log level, but overwriting the value to be `info` in our production environment. Changes to your manifest take effect when you deploy them, so changing them locally is safe.
 
 ```yaml
 # in ecs-project/{app name}/manifest.yml 
