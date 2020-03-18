@@ -11,3 +11,5 @@ $ ecs-preview project ls
 ```
 
 ## What does it look like?
+
+![ecs-preview project ls](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/project-ls.svg?sanitize=true)
