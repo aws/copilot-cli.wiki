@@ -24,7 +24,7 @@ __Commands__
         * `init`
         * `ls`
     * app
-        * `deploy`
+        * [`deploy`](app-deploy-command)
         * `package`
         * `ls`
 * Release 🚀
