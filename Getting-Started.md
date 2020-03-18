@@ -13,6 +13,7 @@ ecs-preview init --project demo      \
   --app api                          \
   --app-type 'Load Balanced Web App' \
   --dockerfile './Dockerfile'        \ 
+  --port 80        \ 
   --deploy
 ```
 
