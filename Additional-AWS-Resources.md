@@ -88,8 +88,19 @@ AdditionalResourcesPolicy:
 ```
 As shown [below](https://github.com/aws/amazon-ecs-cli-v2/wiki/Additional-AWS-Resources#how-can-my-ecs-service-have-permissions-to-the-addon), your ECS tasks will have the permissions that you write here.
 
-We recommend following [Amazon IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html ) while defining AWS Managed Policies for the additional resources, including:
-* [Grant least privilege](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-... ) to the policies defined in your addons/ directory.
-* [Use policy conditions for extra security](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#use-po... ) to restrict your policies to access only the resources defined in your addons/ directory. 
+We recommend following [Amazon IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) while defining AWS Managed Policies for the additional resources, including:
+* [Grant least privilege](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege) to the policies defined in your addons/ directory.
+* [Use policy conditions for extra security](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#use-policy-conditions) to restrict your policies to access only the resources defined in your `addons/` directory. 
+
+#### `outputs.yml`
+Finally, you need to specify an `outputs.yml` file to export any field from the addons stack to the parent application stack. This file corresponds to the [Outputs](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html) section of a CFN template. For example:
+```yaml
+AdditionalResourcesPolicyArn:
+  Description: ARN of the policy to access additional resources from.
+  Value: !Ref AdditionalResourcesPolicy
+MyTableName:
+  Description: The name of the DynamoDB table for this application.
+  Value: !Ref MyTable
+```
 
 ## How can my ECS service have permissions to the addon?
