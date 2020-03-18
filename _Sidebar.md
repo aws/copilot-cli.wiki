@@ -26,6 +26,7 @@ __Commands__
     * app
         * [`deploy`](app-deploy-command)
         * `package`
+        * `show`
         * `ls`
 * Release 🚀
     * pipeline
