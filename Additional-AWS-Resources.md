@@ -108,7 +108,7 @@ The output values in your `outputs.yaml` file are passed as environment variable
 
 You can find out all the environment variables for your application by running [`ecs-preview app show`](app-show-command).
 
-If the output value refers to a AWS SecretsManager secret, then you need to output the secret's ARN and it will show up in your application also as an environment variable.
+If the output value refers to a AWS SecretsManager secret, then you need to output the secret's ARN and the decrypted value will also show up in your application as an environment variable.
 
 ## How can my ECS service have permissions to the addon?
 In your `outputs.yaml` file any output value that references an AWS IAM Managed Policy gets injected into your ECS Task Role. This way your task gets augmented with the permissions that you defined in `policy.yaml`.
