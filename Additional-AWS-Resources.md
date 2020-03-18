@@ -103,4 +103,8 @@ MyTableName:
   Value: !Ref MyTable
 ```
 
+## How can my ECS service make requests to the addon?
+
 ## How can my ECS service have permissions to the addon?
+
+## ❇️ We're going to make this easier!
