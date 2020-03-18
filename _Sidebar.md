@@ -29,7 +29,7 @@ __Commands__
         * [`init`](app-init-command)
         * [`show`](app-show-command)
         * [`ls`](app-ls-command)
-        * `logs`
+        * [`logs`](app-logs-command)
         * `package`
         * [`deploy`](app-deploy-command)
         * `delete`
