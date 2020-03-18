@@ -17,18 +17,18 @@ And you want to add a DynamoDB table to `webhook`. Then under the `webhook/` dir
 └── ecs-project
     └── webhook
         ├── addons
-        │   ├── mytable.yml
-        │   ├── outputs.yml
-        │   ├── params.yml
-        │   └── policy.yml
-        └── manifest.yml
+        │   ├── mytable.yaml
+        │   ├── outputs.yaml
+        │   ├── params.yaml
+        │   └── policy.yaml
+        └── manifest.yaml
 ```
 These files each represent an AWS CloudFormation (CFN) [template section](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html). 
 When your application gets deployed, the CLI merges all these files into a single AWS CloudFormation template and creates a nested stack under your application stack.
 
-#### `params.yml`
+#### `params.yaml`
 This file corresponds to the [Parameters](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html) section of a CFN template. These are the "variables" that are passed down from the CLI to your nested stack so that you use these values while creating your addon.  
-The `params.yml` file always has to be:
+The `params.yaml` file always has to be:
 ```yaml
 Project:
   Type: String
@@ -41,7 +41,7 @@ App:
   Description: The name of the application being deployed.
 ```
 
-#### `{resourceName}.yml`
+#### `{resourceName}.yaml`
 These files will contain the AWS resources you want to create, and corresponds to entries under the [Resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html) section of a CFN template. For example, for a DynamoDB table you could write:
 ```yaml
 MyTable:
@@ -60,8 +60,8 @@ MyTable:
 ```
 You can have resources in a single file or split them to multiple files.
 
-#### `policy.yml`
-This file holds a [AWS IAM ManagedPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-managedpolicy.html) with the permissions needed to access the addon you are creating. For example, for the `MyTable` resource above you can write:
+#### `policy.yaml`
+This file holds a [AWS IAM Managed Policy](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-managedpolicy.html) with the permissions needed to access the addon you are creating. For example, for the `MyTable` resource above you can write:
 ```yaml
 AdditionalResourcesPolicy:
   Type: AWS::IAM::ManagedPolicy
@@ -92,8 +92,8 @@ We recommend following [Amazon IAM best practices](https://docs.aws.amazon.com/I
 * [Grant least privilege](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege) to the policies defined in your addons/ directory.
 * [Use policy conditions for extra security](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#use-policy-conditions) to restrict your policies to access only the resources defined in your `addons/` directory. 
 
-#### `outputs.yml`
-Finally, you need to specify an `outputs.yml` file to export any field from the addons stack to the parent application stack. This file corresponds to the [Outputs](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html) section of a CFN template. For example:
+#### `outputs.yaml`
+Finally, you need to specify an `outputs.yaml` file to export any field from the addons stack to the parent application stack. This file corresponds to the [Outputs](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html) section of a CFN template. For example:
 ```yaml
 AdditionalResourcesPolicyArn:
   Description: ARN of the policy to access additional resources from.
@@ -104,7 +104,15 @@ MyTableName:
 ```
 
 ## How can my ECS service make requests to the addon?
+The output values in your `outputs.yaml` file are passed as environment variables to your ECS task! Following the example, above the value `MyTableName` becomes accessible in your application as `MY_TABLE_NAME`.
+
+You can find out all the environment variables for your application by running `ecs-preview app show`.
+
+If the output value refers to a AWS SecretsManager secret, then you need to output the secret's ARN and it will show up in your application also as an environment variable.
 
 ## How can my ECS service have permissions to the addon?
+In your `outputs.yaml` file any output value that references an AWS IAM Managed Policy gets injected into your ECS Task Role. This way your task gets augmented with the permissions that you defined in `policy.yaml`.
 
 ## ❇️ We're going to make this easier!
+As you can tell, there are a lot of steps right now to add an addon to your application 😅 but we're planning to add commands to generate all these files for you!
+For example, you'll be able to run `ecs-preview storage init` to be able to generate the files for an S3 bucket, or DynamoDB table, or Aurora Serverless DB. Stay tuned 😄!
