@@ -104,7 +104,7 @@ MyTableName:
 ```
 
 ## How can my ECS service make requests to the addon?
-The output values in your `outputs.yaml` file are passed as environment variables to your ECS task! Following the example, above the value `MyTableName` becomes accessible in your application as `MY_TABLE_NAME`.
+The output values in your `outputs.yaml` file are passed as environment variables to your ECS task! Following the example above, the value `MyTableName` becomes accessible in your application as `MY_TABLE_NAME`.
 
 You can find out all the environment variables for your application by running [`ecs-preview app show`](app-show-command).
 
