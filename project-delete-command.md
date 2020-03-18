@@ -5,7 +5,7 @@ $ ecs-preview project delete
 ## What does it do?
 `ecs-preview project delete` removes all the resources created in a project including your applications, environments, and release infrastructure.
 
-After you answer the questions, you should all the previously generated AWS CloudFormation stacks gone.
+After you answer the questions, you should see all the previously generated AWS CloudFormation stacks gone.
 
 ## What are the flags?
 Like all commands in the ECS CLI v2, if you don't provide required flags, we'll prompt you for all the information we need to get you going. You can skip the prompts by providing information via flags:
