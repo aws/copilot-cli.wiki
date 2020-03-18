@@ -32,7 +32,7 @@ __Commands__
         * [`logs`](app-logs-command)
         * [`package`](app-package-command)
         * [`deploy`](app-deploy-command)
-        * `delete`
+        * [`delete`](app-delete-command)
 * Release 🚀
     * pipeline
         * `init`
