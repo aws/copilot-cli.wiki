@@ -1,6 +1,6 @@
 ## What are Environment Variables?
 
-Environment variables are variables that are available to your app, based on the environment they'r running it. Your application can reference them without having to define them. Environment variables are useful for when you want to pass in data to your app that's particular to a particular environment (your test database versus your production database, for example). 
+Environment variables are variables that are available to your app, based on the environment they're running it. Your application can reference them without having to define them. Environment variables are useful for when you want to pass in data to your app that's specific to a particular environment (your test database name versus your production database name, for example). 
 
 Accessing environment variables is usually simple based on the language you're using. Here are some examples of getting an environment variable called `DATABASE_NAME` in a few different languages. 
 
