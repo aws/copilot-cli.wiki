@@ -28,7 +28,7 @@ __Commands__
     * app
         * [`init`](app-init-command)
         * [`show`](app-show-command)
-        * `ls`
+        * [`ls`](app-ls-command)
         * `logs`
         * `package`
         * [`deploy`](app-deploy-command)
