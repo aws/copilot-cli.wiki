@@ -20,6 +20,8 @@ http:
   # Requests to this path will be forwarded to your service. lb-url.com/api/* will be forwarded
   # to your service.
   path: 'api'
+  # The path the LoadBalancer will call to make sure your app is healthy. The default is "/"
+  # healthcheck: "/"
 
 # Number of CPU units for the task.
 cpu: 256
