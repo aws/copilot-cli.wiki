@@ -42,11 +42,12 @@ App:
 ```
 
 #### `{resourceName}.yml`
-These files will contain the AWS resource you want to create, and corresponds to entries under the [Resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html) section of a CFN template. For example, for a DynamoDB table you could write:
+These files will contain the AWS resources you want to create, and corresponds to entries under the [Resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html) section of a CFN template. For example, for a DynamoDB table you could write:
 ```yaml
 MyTable:
   Type: AWS::DynamoDB::Table
   Properties: 
+    TableName: !Sub ${Project}-${Env}-${App}-mytable
     AttributeDefinitions: 
       - AttributeName: Name
         AttributeType: S
@@ -57,3 +58,38 @@ MyTable:
       ReadCapacityUnits: 5
       WriteCapacityUnits: 5
 ```
+You can have resources in a single file or split them to multiple files.
+
+#### `policy.yml`
+This file holds a [AWS IAM ManagedPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-managedpolicy.html) with the permissions needed to access the addon you are creating. For example, for the `MyTable` resource above you can write:
+```yaml
+AdditionalResourcesPolicy:
+  Type: AWS::IAM::ManagedPolicy
+  Properties:
+    PolicyDocument:
+      Version: 2012-10-17
+      Statement:
+      - Effect: Allow
+        Action:
+        - "dynamodb:BatchGet*"
+        - "dynamodb:DescribeStream"
+        - "dynamodb:DescribeTable"
+        - "dynamodb:Get*"
+        - "dynamodb:Query"
+        - "dynamodb:Scan"
+        - "dynamodb:BatchWrite*"
+        - "dynamodb:CreateTable"
+        - "dynamodb:Delete*"
+        - "dynamodb:Update*"
+        - "dynamodb:PutItem"
+        Resource: !Sub
+        - "arn:aws:dynamodb:*:*:table/${Table}"
+        - { Table: !Ref MyTable }
+```
+As shown below, your ECS tasks will have the permissions that you write here.
+
+We recommend following [Amazon IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html ) while defining AWS Managed Policies for the additional resources, including:
+* [Grant least privilege](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-... ) to the policies defined in your addons/ directory.
+* [Use policy conditions for extra security](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#use-po... ) to restrict your policies to access only the resources defined in your addons/ directory. 
+
+## How can my ECS service have permissions to the addon?
