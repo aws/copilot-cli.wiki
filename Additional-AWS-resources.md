@@ -40,3 +40,20 @@ App:
   Type: String
   Description: The name of the application being deployed.
 ```
+
+#### `{resourceName}.yml`
+These files will contain the AWS resource you want to create, and corresponds to entries under the [Resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html) section of a CFN template. For example, for a DynamoDB table you could write:
+```yaml
+MyTable:
+  Type: AWS::DynamoDB::Table
+  Properties: 
+    AttributeDefinitions: 
+      - AttributeName: Name
+        AttributeType: S
+    KeySchema: 
+      - AttributeName: Name
+        KeyType: HASH
+    ProvisionedThroughput: 
+      ReadCapacityUnits: 5
+      WriteCapacityUnits: 5
+```
