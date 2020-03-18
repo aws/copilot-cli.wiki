@@ -14,3 +14,5 @@ Like all commands in the ECS CLI v2, if you don't provide required flags, we'll 
   -h, --help            help for init
 ```
 The `--domain` flag allows you to specify a domain name registered with Amazon Route 53 in your project's account. This will allow all the application's in your project to share the same domain name. You'll be able to access your applications at: [https://{appName}.{envName}.{projectName}.{domain}](https://{appName}.{envName}.{projectName}.{domain})
+
+## What does it look like?
