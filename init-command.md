@@ -1,4 +1,6 @@
-💻 `ecs-preview init`
+```bash
+$ ecs-preview init
+```
 
 ## What does it do? 
 `ecs-preview init` is your starting point if you want to deploy your container app on ECS. Run it within a directory with your Dockerfile, and `init` will ask you questions about your application so we can get it up and running quickly. 
