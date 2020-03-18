@@ -30,7 +30,7 @@ __Commands__
         * [`show`](app-show-command)
         * [`ls`](app-ls-command)
         * [`logs`](app-logs-command)
-        * `package`
+        * [`package`](app-package-command)
         * [`deploy`](app-deploy-command)
         * `delete`
 * Release 🚀
