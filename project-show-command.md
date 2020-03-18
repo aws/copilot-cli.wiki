@@ -11,7 +11,7 @@ $ ecs-preview project show
       --json             Optional. Outputs in JSON format.
   -p, --project string   Name of the project.
 ```
-You can use the `--json` flag if you'd like to programmatically parse the results.
+You can use the `--json` flag if you'd like to programmatically parse the results.  
 You can specify the `--project` flag if you'd like to override the default project name in your workspace.
 
 ## What does it look like?
