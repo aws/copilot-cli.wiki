@@ -12,7 +12,7 @@ __ECS CLI__
 __Commands__
 
 * Getting Started ✨
-    * `init` 
+    * [`init`](init)
 * Develop 🔧
     * project
         * `init`
