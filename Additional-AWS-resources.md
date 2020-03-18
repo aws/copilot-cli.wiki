@@ -26,7 +26,7 @@ And you want to add a DynamoDB table to `webhook`. Then under the `webhook/` dir
 These files each represent an AWS CloudFormation (CFN) [template section](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html). 
 When you run application gets deployed, the CLI merges all these files into a single AWS CloudFormation template and creates a nested stack under your application stack.
 
-### `params.yml`
+#### `params.yml`
 This file corresponds to the [Parameters](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html) section of a CFN template. These are the "variables" that are passed down from the CLI to your nested stack so that you can write use these values while creating your addon.  
 The `params.yml` file always has to be:
 ```yaml
