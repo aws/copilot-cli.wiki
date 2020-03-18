@@ -10,7 +10,7 @@ __ECS CLI__
 __Developing__
 * [Environment Vars](https://github.com/aws/amazon-ecs-cli-v2/wiki/Developing-With-Environment-Variables)
 * [Using Secrets](Developing-With-Secrets)
-* [Additional AWS Resources](https://github.com/aws/amazon-ecs-cli-v2/wiki/Additional-AWS-resources)
+* [Additional AWS Resources](https://github.com/aws/amazon-ecs-cli-v2/wiki/Additional-AWS-Resources)
 
 __Commands__
 
