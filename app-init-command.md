@@ -15,3 +15,5 @@ $ ecs-preview app init
 -n, --name string         Name of the application.
     --port uint16         Optional. The port on which your Dockerfile listens.
 ```
+
+## What does it look like?
