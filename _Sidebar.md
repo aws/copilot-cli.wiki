@@ -26,7 +26,7 @@ __Commands__
     * env
         * [`init`](env-init-command)
         * [`ls`](env-ls-command)
-        * `delete`
+        * [`delete`](env-delete-command)
     * app
         * [`init`](app-init-command)
         * [`show`](app-show-command)
