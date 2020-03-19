@@ -4,9 +4,9 @@ Service Discovery is a way of letting apps discover and connect with each other.
 
 ## How Do I use Service Discovery?
 
-Service Discovery is enabled for app set up using the ECS CLI. We'll show you how to use it using an example. Imagine we have a project called `kudos` and two apps, `api` and `front-end`. 
+Service Discovery is enabled for all apps set up using the ECS CLI. We'll show you how to use it by using an example. Imagine we have a project called `kudos` and two apps, `api` and `front-end`. 
 
-In this example we'll imagine our `front-end` app has a public endpoint and wants to call our `api` using service discovery. 
+In this example we'll imagine our `front-end` app has a public endpoint and wants to call our `api` app using its service discovery endpoint. 
 
 ```golang
 
