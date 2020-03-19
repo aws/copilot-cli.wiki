@@ -9,8 +9,6 @@ $ ecs-preview app logs
 ## What are the flags?
 
 ```bash
-    --end-time string     Optional. Only return logs before a specific date (RFC3339).
-                          Defaults to all logs. Only one of end-time / follow may be used.
 -e, --env string          Name of the environment.
     --follow              Optional. Specifies if the logs should be streamed.
 -h, --help                help for logs
@@ -22,6 +20,8 @@ $ ecs-preview app logs
                           Defaults to all logs. Only one of start-time / since may be used.
     --start-time string   Optional. Only return logs after a specific date (RFC3339).
                           Defaults to all logs. Only one of start-time / since may be used.
+    --end-time string     Optional. Only return logs before a specific date (RFC3339).
+                          Defaults to all logs. Only one of end-time / follow may be used.
 ```
 
 ## What does it look like?
