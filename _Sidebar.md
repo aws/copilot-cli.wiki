@@ -24,8 +24,9 @@ __Commands__
         * [`show`](project-show-command)
         * [`delete`](project-delete-command)
     * env
-        * `init`
+        * [`init`](env-init-command)
         * `ls`
+        * `delete`
     * app
         * [`init`](app-init-command)
         * [`show`](app-show-command)
