@@ -41,5 +41,5 @@ __Commands__
         * `update`
     * [`deploy`](deploy-command)
 * Settings ⚙️
-    * `version`
-    * `completion`
+    * [`version`](version-command)
+    * [`completion`](completion-command)
