@@ -15,3 +15,5 @@ You can use the `--json` flag if you'd like to programmatically parse the result
 You can specify the `--project` flag if you'd like to override the default project name in your workspace.
 
 ## What does it look like?
+
+![ecs-preview project show](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/app-init.svg?sanitize=true)
