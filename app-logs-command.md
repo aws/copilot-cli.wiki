@@ -25,3 +25,5 @@ $ ecs-preview app logs
 ```
 
 ## What does it look like?
+
+![ecs-preview app logs](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/app-logs.svg?sanitize=true)
