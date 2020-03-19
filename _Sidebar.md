@@ -39,6 +39,7 @@ __Commands__
     * pipeline
         * `init`
         * `update`
+    * [deploy](deploy-command)
 * Settings ⚙️
     * `version`
     * `completion`
