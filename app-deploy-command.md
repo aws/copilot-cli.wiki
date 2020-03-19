@@ -7,7 +7,7 @@ $ ecs-preview app deploy
 `ecs-preview app deploy` deploys your application. Please run `ecs-preview app init` first to create an application before running this command.
 
 App Deploy:
-1. Builds your Dockerfile into an image
+1. Builds your local Dockerfile into an image
 2. Tags it with the value from `--tag` or the latest git sha (if you're in a git directory)
 3. Pushes the image to ECR
 4. Creates / Updates your ECS task-definition and service
