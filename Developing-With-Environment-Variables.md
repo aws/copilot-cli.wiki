@@ -27,7 +27,7 @@ By default, the ECS CLI v2 passes in some default environment variables for your
 * `ECS_CLI_ENVIRONMENT_NAME` - this is the name of the environment the application is running in (test vs prod, for example)
 * `ECS_CLI_APP_NAME` - this is the name of the current application. 
 * `ECS_CLI_LB_DNS` - this is the DNS name of the Load Balancer (if it exists) such as _kudos-Publi-MC2WNHAIOAVS-588300247.us-west-2.elb.amazonaws.com_. One note, if you're using a custom domain name, this value will still be the Load Balancer's DNS name. 
-* `ECS_APP_DISCOVERY_ENDPOINT` - this is the endpoint to add after an app name to talk to another app in your environment via service discovery. The value is `{project name}.local`. For more information about service discovery checkout our [service discovery guide](service-discovery).
+* `ECS_APP_DISCOVERY_ENDPOINT` - this is the endpoint to add after an app name to talk to another app in your environment via service discovery. The value is `{project name}.local`. For more information about service discovery checkout our [service discovery guide](Developing-With-Service-Discovery).
 
 ## How do I add my own Environment Variables?
 
