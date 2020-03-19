@@ -16,4 +16,4 @@ You can specify the `--project` flag if you'd like to override the default proje
 
 ## What does it look like?
 
-![ecs-preview project show](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/app-init.svg?sanitize=true)
+![ecs-preview project show](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/project-show.svg?sanitize=true)
