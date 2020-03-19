@@ -21,3 +21,5 @@ After that, if you already have an environment set up, you can run `ecs-preview 
 ```
 
 ## What does it look like?
+
+![ecs-preview app init](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/app-init.svg?sanitize=true)
