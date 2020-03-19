@@ -30,9 +30,9 @@ Creating a Pipeline only requires three steps:
 Follow the three steps below, from your workspace root:
 
 ```
-$ ecs pipeline init
+$ ecs-preview pipeline init
 $ git add ecs-project/buildspec.yml && git commit -m "Adding Pipeline Buildspec" && git push
-$ ecs pipeline update
+$ ecs-preview pipeline update
 ```
 
 ✨ And you'll have a new pipeline configured in your project account. Want to understand a little bit more what's going on? Read on!
