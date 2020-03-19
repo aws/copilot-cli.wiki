@@ -56,6 +56,6 @@ Here's a quick guide showing you how to add environment variables to your app by
 
 ![Editing the manifest to add env vars](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/env-vars-edit.svg?sanitize=true)
 
-## How do I know the name of my DynamoDB table, S3 bucket, RDS table, etc?
+## How do I know the name of my DynamoDB table, S3 bucket, RDS database, etc?
 
 When using the ECS CLI to provision additional AWS resources, such as DynamoDB tables, S3 buckets, Databases, etc, any output values will be passed in as environment variables to your app. For more information, check out the [additional resources guide](Additional-AWS-Resources). 
