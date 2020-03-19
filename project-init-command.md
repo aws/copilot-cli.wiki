@@ -1,5 +1,5 @@
 ```bash
-$ ecs-preview project init
+$ ecs-preview project init [name]
 ```
 
 ## What does it do?
