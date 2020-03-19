@@ -17,3 +17,5 @@ $ ecs-preview app show
 ```
 
 ## What does it look like?
+
+![ecs-preview app show](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/app-show.svg?sanitize=true)
