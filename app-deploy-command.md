@@ -4,7 +4,13 @@ $ ecs-preview app deploy
 
 ## What does it do?
 
-`ecs-preview app deploy` helps you deploy your application. Please run `ecs-preview app init` first to create an application before running this command.
+`ecs-preview app deploy` deploys your application. Please run `ecs-preview app init` first to create an application before running this command.
+
+App Deploy:
+1. Builds your Dockerfile into an image
+2. Tags it with the value from `--tag` or the latest git sha (if you're in a git directory)
+3. Pushes the image to ECR
+4. Creates / Updates your ECS task-definition and service
 
 ## What are the flags?
 
@@ -16,3 +22,5 @@ $ ecs-preview app deploy
 ```
 
 ## What does it look like?
+
+![ecs-preview app deploy](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/app-deploy.svg?sanitize=true)
