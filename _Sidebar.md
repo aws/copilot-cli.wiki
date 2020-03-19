@@ -25,7 +25,7 @@ __Commands__
         * [`delete`](project-delete-command)
     * env
         * [`init`](env-init-command)
-        * `ls`
+        * [`ls`](env-ls-command)
         * `delete`
     * app
         * [`init`](app-init-command)
