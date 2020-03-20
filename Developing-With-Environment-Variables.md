@@ -1,8 +1,8 @@
 ## What are Environment Variables?
 
-Environment variables are variables that are available to your app, based on the environment they're running it. Your application can reference them without having to define them. Environment variables are useful for when you want to pass in data to your app that's specific to a particular environment (your test database name versus your production database name, for example). 
+Environment variables are variables that are available to your app, based on the environment they're running in. Your application can reference them without having to define them. Environment variables are useful for when you want to pass in data to your app that's specific to a particular environment (your test database name versus your production database name, for example). 
 
-Accessing environment variables is usually simple based on the language you're using. Here are some examples of getting an environment variable called `DATABASE_NAME` in a few different languages. 
+Accessing environment variables is usually simply based on the language you're using. Here are some examples of getting an environment variable called `DATABASE_NAME` in a few different languages. 
 
 __Go__
 ```golang
@@ -31,7 +31,7 @@ By default, the ECS CLI v2 passes in some default environment variables for your
 
 ## How do I add my own Environment Variables?
 
-Adding your own environment is easy. You can add them directly to your [manifest](Manifests) in the `variables` section. The following snippet will pass a environment variable called `LOG_LEVEL` to your application, with the value set to `debug`. 
+Adding your own environment variable is easy. You can add them directly to your [manifest](Manifests) in the `variables` section. The following snippet will pass a environment variable called `LOG_LEVEL` to your application, with the value set to `debug`. 
 
 ```yaml
 # in ecs-project/{app name}/manifest.yml 
