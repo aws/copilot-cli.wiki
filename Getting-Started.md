@@ -49,3 +49,12 @@ Once you press "Enter," the ECS CLI will spin up some resources that it needs to
 ![Step By Step Setup](https://user-images.githubusercontent.com/828419/69770895-91813f80-113f-11ea-8be9-60df6c2bf3fc.gif)
 
 > A sped up view of setting up a hello-world project and a front-end app
+
+
+#### Step 5: Cleaning up
+
+To delete and clean up all the resources, run:
+
+`ecs-preview project delete --env-profiles test=default`
+
+This will delete all the apps in your project and all the environments in your project, as well. 
