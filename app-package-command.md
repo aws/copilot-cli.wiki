@@ -17,3 +17,5 @@ $ ecs-preview app package
 ```
 
 ## What does it look like?
+
+![Running ecs-cli app package](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/app-pkg.svg?sanitize=true)
