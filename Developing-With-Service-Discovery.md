@@ -31,7 +31,7 @@ The important part is that our `front-end` app is making a request to our `api` 
 endpoint := fmt.Sprintf("http://api.%s/some-request", os.Getenv("ECS_APP_DISCOVERY_ENDPOINT"))
 ```
 
-`ECS_APP_DISCOVERY_ENDPOINT` is a special environment variable that the ECS CLI sets for you when it creates your app. It's of the format _{project name}.local_ - so in this case in our _kudos_ project, the request would be to `http://api.kudos.local/some-request`. In this case our _api_ app is running on port 80, but if it was running on another port, say 8080, we'd need to include the port in the request, as well.
+`ECS_APP_DISCOVERY_ENDPOINT` is a special environment variable that the ECS CLI sets for you when it creates your app. It's of the format _{project name}.local_ - so in this case in our _kudos_ project, the request would be to `http://api.kudos.local/some-request`. In this case our _api_ app is running on port 80, but if it was running on another port, say 8080, we'd need to include the port in the request, as well `http://api.kudos.local:8080/some-request`.
 
 When our front-end makes this request, the endpoint `api.kudos.local` resolves to a private IP address and is routed privately within your VPC. 
 
