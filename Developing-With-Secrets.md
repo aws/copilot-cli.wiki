@@ -4,7 +4,7 @@ Secrets are sensitive bits of information like OAuth tokens, secret keys or API 
 
 ## How do I add Secrets?
 
-Adding secrets currently requires you to store your secret as a secure string in SSM, then add a reference to the SSM parameter to your [manifest](https://github.com/aws/amazon-ecs-cli-v2/wiki/Manifests). 
+Adding secrets currently requires you to store your secret as a secure string in [AWS Systems Manager Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) (SSM), then add a reference to the SSM parameter to your [manifest](https://github.com/aws/amazon-ecs-cli-v2/wiki/Manifests). 
 
 We'll walk through an example where we want to store a secret called `GH_WEBHOOK_SECRET` with the value `secretvalue1234`. First, store the secret in SSM like so:
 
