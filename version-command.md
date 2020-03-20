@@ -11,3 +11,5 @@ $ ecs-preview version
 ```
 
 ## What does it look like?
+
+![Running ecs-cli version](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/version.svg?sanitize=true)
