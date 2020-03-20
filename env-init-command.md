@@ -19,3 +19,4 @@ Like all commands in the ECS CLI v2, if you don't provide required flags, we'll 
 ```
 
 ## What does it look like?
+![Running ecs-cli env init](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/env-init.svg?sanitize=true)
