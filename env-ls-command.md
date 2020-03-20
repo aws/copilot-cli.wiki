@@ -13,3 +13,5 @@ $ ecs-preview env ls
 You can use the `--json` flag if you'd like to programmatically parse the results.
 
 ## What does it look like?
+
+![Running ecs-cli env ls](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/env-ls.svg?sanitize=true)
