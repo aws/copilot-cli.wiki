@@ -111,7 +111,9 @@ You can find out all the environment variables for your application by running [
 If the output value refers to a AWS SecretsManager secret, then you need to output the secret's ARN and the decrypted value will also show up in your application as an environment variable.
 
 ## How can my ECS service have permissions to the addon?
-In your `outputs.yaml` file any output value that references an AWS IAM Managed Policy gets injected into your ECS Task Role. This way your task gets augmented with the permissions that you defined in `policy.yaml`. Following the example above, the output `AdditionalResourcesPolicyArn` refers to the `AdditionalResourcesPolicy` IAM Managed Policy so the CLI knows that it needs to give permissions to your ECS Task Role with the `AdditionalResourcesPolicy`. 
+In your `outputs.yaml` file any output value that references an AWS IAM Managed Policy gets injected into your ECS Task Role. This way your task gets augmented with the permissions that you defined in `policy.yaml`. 
+
+Following the example above, the output `AdditionalResourcesPolicyArn` refers to the `AdditionalResourcesPolicy` IAM Managed Policy so the CLI knows that it needs to give permissions to your ECS Task Role with the `AdditionalResourcesPolicy`. 
 
 ## ❇️ We're going to make this easier!
 As you can tell, there are a lot of steps right now to add an addon to your application 😅 but we're planning to add commands to generate all these files for you!
