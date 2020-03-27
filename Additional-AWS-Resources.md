@@ -11,7 +11,7 @@ Let's say you have an application named `webhook` in your workspace:
     └── webhook
         └── manifest.yml
 ```
-And you want to add a DynamoDB table to `webhook`. Then under the `webhook/` directory, create a new `addons/` directory with the following files: `params.yml`, `{resourceName}.yml`, `policy.yml`, and `outputs.yml`.
+And you want to add a DynamoDB table to `webhook`. Then under the `webhook/` directory, create a new `addons/` directory with the following files: `params.yaml`, `{resourceName}.yaml`, `policy.yaml`, and `outputs.yaml`.
 ```bash
 .
 └── ecs-project
