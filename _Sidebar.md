@@ -32,6 +32,7 @@ __Commands__
         * [`show`](app-show-command)
         * [`ls`](app-ls-command)
         * [`logs`](app-logs-command)
+        * [`status`](app-status-command)
         * [`package`](app-package-command)
         * [`deploy`](app-deploy-command)
         * [`delete`](app-delete-command)
