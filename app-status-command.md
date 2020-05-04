@@ -15,3 +15,4 @@ $ ecs-preview app status
 ```
 
 ## What does it look like?
+![Screen Shot 2020-05-04 at 2 59 11 PM](https://user-images.githubusercontent.com/879348/81017755-03109880-8e18-11ea-8379-93788adbeca0.png)
