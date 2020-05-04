@@ -1,7 +1,7 @@
 __ECS CLI__
 * [Installation](Installation)
 * [Getting Started](Getting-Started)
-* App Types
+* [App Types](App-Types)
 * [Manifests](Manifests)
 * [Infrastructure](Infrastructure)
 * Permissions
