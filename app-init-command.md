@@ -13,12 +13,22 @@ After that, if you already have an environment set up, you can run `ecs-preview 
 ## What are the flags?
 
 ```bash
--t, --app-type string     Type of application to create.
--d, --dockerfile string   Path to the Dockerfile.
--h, --help                help for init
--n, --name string         Name of the application.
-    --port uint16         Optional. The port on which your Dockerfile listens.
+Required Flags
+  -t, --app-type string     Type of application to create. Must be one of:
+                            "Load Balanced Web App", "Backend App"
+  -d, --dockerfile string   Path to the Dockerfile.
+  -n, --name string         Name of the application.
+
+Load Balanced Web App Flags
+      --port uint16   Optional. The port on which your Dockerfile listens.
+
+Backend App Flags
+      --port uint16   Optional. The port on which your Dockerfile listens.
 ```
+Each application type has its own optional and required flags besides the common required flags.
+To create a "frontend" load balanced web application.  
+
+`$ ecs-preview app init --name frontend --app-type "Load Balanced Web App" --dockerfile ./frontend/Dockerfile`
 
 ## What does it look like?
 
