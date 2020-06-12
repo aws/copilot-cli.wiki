@@ -65,6 +65,16 @@ logging:
   # The full config file path in your custom fluent bit image.
   configFile: {{ config file path }}
 ```
+For example:
+
+``` yaml
+logging:
+  destination:
+    Name: cloudwatch
+    region: us-west-2
+    log_group_name: /copilot/sidecar-test-hello
+    log_stream_prefix: copilot/
+```
 
 You might need to add necessary permissions to the task role so that FireLens can forward your data. You can add permissions by specifying them in your [addons](https://github.com/aws/amazon-ecs-cli-v2/wiki/Additional-AWS-Resources). For example:
 
@@ -90,46 +100,6 @@ Outputs:
 ```
 
 Note ⚠️: Since Firelens log driver can route your main container's logs to various destinations, our [`svc logs`](https://github.com/aws/amazon-ecs-cli-v2/wiki/app-logs-command) can only track them when they are sent to the log group we create for Copilot service in CloudWatch. 
-
-``` yaml
-# The manifest for the "hello" service.
-# Read the full specification for the "Load Balanced Web Service" type at:
-#  https://github.com/aws/amazon-ecs-cli-v2/wiki/Manifests#load-balanced-web-svc
-
-# Your service name will be used in naming your resources like log groups, ECS services, etc.
-name: hello
-# The "architecture" of the service you're running.
-type: Load Balanced Web Service
-
-image:
-  # Path to your service's Dockerfile.
-  build: ./Dockerfile
-  # Port exposed through your container to route traffic to it.
-  port: 3000
-
-http:
-  # Requests to this path will be forwarded to your service. 
-  # To match all requests you can use the "/" path. 
-  path: 'hello'
-  # You can specify a custom health check path. The default is "/"
-  healthcheck: '/'
-
-# Number of CPU units for the task.
-cpu: 256
-# Amount of memory in MiB used by the task.
-memory: 512
-# Number of tasks that should be running in your service.
-count: 1
-
-logging:
-  destination:
-    Name: cloudwatch
-    region: us-west-2
-    log_group_name: /copilot/sidecar-test-hello
-    log_stream_prefix: copilot/
-```
-
-And the addons permission file:
 
 
 ## ❇️ We're going to make this easier and more powerful!
