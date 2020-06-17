@@ -18,7 +18,7 @@ __Commands__
 * Getting Started ✨
     * [`init`](init-command)
 * Develop 🔧
-    * app
+    * project
         * [`init`](project-init-command)
         * [`ls`](project-ls-command)
         * [`show`](project-show-command)
@@ -27,7 +27,7 @@ __Commands__
         * [`init`](env-init-command)
         * [`ls`](env-ls-command)
         * [`delete`](env-delete-command)
-    * svc
+    * app
         * [`init`](app-init-command)
         * [`show`](app-show-command)
         * [`ls`](app-ls-command)
