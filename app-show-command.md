@@ -13,3 +13,9 @@ $ copilot app show
     --json          Optional. Outputs in JSON format.
 -n, --name string   Name of the application.
 ```
+
+## Examples
+Shows info about the application "my-app"
+```bash
+$ copilot app show -n my-app
+```
