@@ -1,21 +1,15 @@
 ```bash
-$ ecs-preview app show
+$ copilot app show
 ```
 
 ## What does it do?
 
-`ecs-preview app show` shows info about a deployed application, including endpoints, capacity and related resources per environment.
+`copilot app show` shows configuration, environments and services for an application.
 
 ## What are the flags?
 
 ```bash
--a, --app string       Name of the application.
 -h, --help             help for show
     --json             Optional. Outputs in JSON format.
--p, --project string   Name of the project.
-    --resources        Optional. Show the resources of your application.
+ -n, --name string   Name of the application.
 ```
-
-## What does it look like?
-
-![ecs-preview app show](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/app-show.svg?sanitize=true)
