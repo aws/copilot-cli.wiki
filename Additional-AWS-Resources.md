@@ -1,120 +1,102 @@
 ## What's an additional AWS resource?
 
-Additional AWS resources, referred as "addons" in the CLI, are any additional AWS services that an [application manifest](https://github.com/aws/amazon-ecs-cli-v2/wiki/Manifests) does not integrate by default. For example, an addon can be a DynamoDB table or S3 bucket that your application needs to write to.
+Additional AWS resources, referred as "addons" in the CLI, are any additional AWS services that a [service manifest](https://github.com/aws/copilot-cli/wiki/Manifests) does not integrate by default. For example, an addon can be a DynamoDB table or S3 bucket that your service needs to read or write to.
 
 ## How to create an addon?
 
-Let's say you have an application named `webhook` in your workspace:
+Let's say you have a service named `webhook` in your workspace:
 ```bash
 .
-└── ecs-project
+└── copilot
     └── webhook
         └── manifest.yml
 ```
-And you want to add a DynamoDB table to `webhook`. Then under the `webhook/` directory, create a new `addons/` directory with the following files: `params.yaml`, `{resourceName}.yaml`, `policy.yaml`, and `outputs.yaml`.
+And you want to add a DynamoDB table to `webhook`. Then under the `webhook/` directory, create a new `addons/` directory and add a CloudFormation template for your table.
 ```bash
 .
-└── ecs-project
+└── copilot
     └── webhook
         ├── addons
-        │   ├── mytable.yaml
-        │   ├── outputs.yaml
-        │   ├── params.yaml
-        │   └── policy.yaml
+        │   └── mytable-ddb.yaml
         └── manifest.yaml
 ```
-These files each represent an AWS CloudFormation (CFN) [template section](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html). 
-When your application gets deployed, the CLI merges all these files into a single AWS CloudFormation template and creates a nested stack under your application stack.
+Typically each file under the `addons/` directory represents a separate addon and is represented as an AWS CloudFormation (CFN) [template](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html). For example, if we want to add an S3 bucket addon then we'd create a separate `mybucket-s3.yaml` file.
+ 
+When your service gets deployed, Copilot merges all these files into a single AWS CloudFormation template and creates a nested stack under your service's stack.
 
-#### `params.yaml`
-This file corresponds to the [Parameters](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html) section of a CFN template. These are the "variables" that are passed down from the CLI to your nested stack so that you use these values while creating your addon.  
-The `params.yaml` file always has to be:
+## What does an addon template look like?
+An addon template can be any valid CloudFormation template.   
+However, Copilot will pass by default the `App`, `Env` and `Name` [Parameters](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html) for you to customize your resource properties with [Conditions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html) or [Mappings](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/mappings-section-structure.html) if you wish to.
+
+If you need to access your [Resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html) from your ECS task, make sure to:
+1. Define an [IAM ManagedPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-managedpolicy.html) resource in your template that holds the permissions for your task and add an [Output](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html) so that the permission is injected to your ECS Task Role.
+2. Create an [Output](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html) for any value that you want to be injected as an environment variable to your ECS tasks.
+
+Here is an example template layout for a DynamoDB table addon:
 ```yaml
-Project:
-  Type: String
-  Description: Your project name.
-Env:
-  Type: String
-  Description: The environment name your application is being deployed to.
-App:
-  Type: String
-  Description: The name of the application being deployed.
+# You can use any of these parameters to create conditions or mappings in your template.
+Parameters:
+  App:
+    Type: String
+    Description: Your application's name.
+  Env:
+    Type: String
+    Description: The environment name your service, job, or workflow is being deployed to.
+  Name:
+    Type: String
+    Description: The name of the service, job, or workflow being deployed.
+
+Resources:
+  # Create your resource here, such as an AWS::DynamoDB::Table:
+  # MyTable:
+  #   Type: AWS::DynamoDB::Table
+  #   Properties:
+  #     ...
+
+  # 1. In addition to your resource, if you need to access the resource from your ECS task 
+  # then you need to create an AWS::IAM::ManagedPolicy that holds the permissions for your resource.
+  #
+  # For example, below is a sample policy for MyTable:
+  MyTableAccessPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Sid: DDBActions
+            Effect: Allow
+            Action:
+              - dynamodb:BatchGet*
+              - dynamodb:DescribeStream
+              - dynamodb:DescribeTable
+              - dynamodb:Get*
+              - dynamodb:Query
+              - dynamodb:Scan
+              - dynamodb:BatchWrite*
+              - dynamodb:Create*
+              - dynamodb:Delete*
+              - dynamodb:Update*
+              - dynamodb:PutItem
+            Resource: !Sub ${ MyTable.Arn}
+
+Outputs:
+  # 2. If you want to inject a property of your resource as an environment variable to your ECS task,
+  # then you need to define an output for it.
+  #
+  # For example, the output MyTableName will be injected in capital snake case, MY_TABLE_NAME, to your task.
+  MyTableName:
+    Description: "The name of this DynamoDB."
+    Value: !Ref MyTable
+
+  # You also need to output the IAM ManagedPolicy so that Copilot can inject it to your ECS task role.
+  MyTableAccessPolicyArn:
+    Description: "The ARN of the ManagedPolicy to attach to the task role."
+    Value: !Ref MyTableAccessPolicy
 ```
 
-#### `{resourceName}.yaml`
-These files will contain the AWS resources you want to create, and corresponds to entries under the [Resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html) section of a CFN template. For example, for a DynamoDB table you could write:
-```yaml
-MyTable:
-  Type: AWS::DynamoDB::Table
-  Properties: 
-    TableName: !Sub ${Project}-${Env}-${App}-mytable
-    AttributeDefinitions: 
-      - AttributeName: Name
-        AttributeType: S
-    KeySchema: 
-      - AttributeName: Name
-        KeyType: HASH
-    ProvisionedThroughput: 
-      ReadCapacityUnits: 5
-      WriteCapacityUnits: 5
-```
-You can have resources in a single file or split them to multiple files.
+Copilot will include this template as a nested stack under your service on your next release!
 
-#### `policy.yaml`
-This file holds a [AWS IAM Managed Policy](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-managedpolicy.html) with the permissions needed to access the addon you are creating. For example, for the `MyTable` resource above you can write:
-```yaml
-AdditionalResourcesPolicy:
-  Type: AWS::IAM::ManagedPolicy
-  Properties:
-    PolicyDocument:
-      Version: 2012-10-17
-      Statement:
-      - Effect: Allow
-        Action:
-        - "dynamodb:BatchGet*"
-        - "dynamodb:DescribeStream"
-        - "dynamodb:DescribeTable"
-        - "dynamodb:Get*"
-        - "dynamodb:Query"
-        - "dynamodb:Scan"
-        - "dynamodb:BatchWrite*"
-        - "dynamodb:CreateTable"
-        - "dynamodb:Delete*"
-        - "dynamodb:Update*"
-        - "dynamodb:PutItem"
-        Resource: !Sub
-        - "arn:aws:dynamodb:*:*:table/${Table}"
-        - { Table: !Ref MyTable }
-```
-As shown [below](https://github.com/aws/amazon-ecs-cli-v2/wiki/Additional-AWS-Resources#how-can-my-ecs-service-have-permissions-to-the-addon), your ECS tasks will have the permissions that you write here.
+> We recommend following [Amazon IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) while defining AWS Managed Policies for the additional resources, including:
+> * [Grant least privilege](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege) to the policies defined in your addons/ directory.
+> * [Use policy conditions for extra security](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#use-policy-conditions) to restrict your policies to access only the resources defined in your `addons/` directory. 
 
-We recommend following [Amazon IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) while defining AWS Managed Policies for the additional resources, including:
-* [Grant least privilege](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege) to the policies defined in your addons/ directory.
-* [Use policy conditions for extra security](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#use-policy-conditions) to restrict your policies to access only the resources defined in your `addons/` directory. 
-
-#### `outputs.yaml`
-Finally, you need to specify an `outputs.yaml` file to export any field from the addons stack to the parent application stack. This file corresponds to the [Outputs](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html) section of a CFN template. For example:
-```yaml
-AdditionalResourcesPolicyArn:
-  Description: ARN of the policy to access additional resources from.
-  Value: !Ref AdditionalResourcesPolicy
-MyTableName:
-  Description: The name of the DynamoDB table for this application.
-  Value: !Ref MyTable
-```
-
-## How can my ECS service make requests to the addon?
-The output values in your `outputs.yaml` file are passed as environment variables to your ECS task! Following the example above, the value `MyTableName` becomes accessible in your application as the `MY_TABLE_NAME` environment variable.
-
-You can find out all the environment variables for your application by running [`ecs-preview app show`](app-show-command).
-
-If the output value refers to a AWS SecretsManager secret, then you need to output the secret's ARN and the decrypted value will also show up in your application as an environment variable.
-
-## How can my ECS service have permissions to the addon?
-In your `outputs.yaml` file any output value that references an AWS IAM Managed Policy gets injected into your ECS Task Role. This way your task gets augmented with the permissions that you defined in `policy.yaml`. 
-
-Following the example above, the output `AdditionalResourcesPolicyArn` refers to the `AdditionalResourcesPolicy` IAM Managed Policy so the CLI knows that it needs to give permissions to your ECS Task Role with the `AdditionalResourcesPolicy`. 
-
-## ❇️ We're going to make this easier!
-As you can tell, there are a lot of steps right now to add an addon to your application 😅 but we're planning to add commands to generate all these files for you!
-For example, you'll be able to run `ecs-preview storage init` to be able to generate the files for an S3 bucket, or DynamoDB table, or Aurora Serverless DB. Stay tuned 😄!
