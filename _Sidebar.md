@@ -1,7 +1,7 @@
-__ECS CLI__
+__Copilot CLI__
 * [Installation](Installation)
 * [Getting Started](Getting-Started)
-* [App Types](App-Types)
+* [Service Types](App-Types)
 * [Manifests](Manifests)
 * [Infrastructure](Infrastructure)
 * Permissions
@@ -18,7 +18,7 @@ __Commands__
 * Getting Started ✨
     * [`init`](init-command)
 * Develop 🔧
-    * project
+    * app
         * [`init`](project-init-command)
         * [`ls`](project-ls-command)
         * [`show`](project-show-command)
@@ -27,7 +27,7 @@ __Commands__
         * [`init`](env-init-command)
         * [`ls`](env-ls-command)
         * [`delete`](env-delete-command)
-    * app
+    * svc
         * [`init`](app-init-command)
         * [`show`](app-show-command)
         * [`ls`](app-ls-command)
