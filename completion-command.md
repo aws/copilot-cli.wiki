@@ -1,5 +1,5 @@
 ```
-ecs-preview completion [shell]
+$ copilot completion [shell]
 ```
 
 ## What does it do?
