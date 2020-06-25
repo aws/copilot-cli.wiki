@@ -20,7 +20,7 @@ And you want to add a DynamoDB table to `webhook`. Then under the `webhook/` dir
         │   └── mytable-ddb.yaml
         └── manifest.yaml
 ```
-Typically each file under the `addons/` directory represents a separate addon and is represented as an AWS CloudFormation (CFN) [template](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html). For example, if we want to add also an S3 bucket addon to our service then we'd create a separate `mybucket-s3.yaml` file.
+Typically each file under the `addons/` directory represents a separate addon and is represented as an AWS CloudFormation (CFN) [template](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html). For example, if we want to also add an S3 bucket addon to our service then we'd create a separate `mybucket-s3.yaml` file.
  
 When your service gets deployed, Copilot merges all these files into a single AWS CloudFormation template and creates a nested stack under your service's stack.
 
