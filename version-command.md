@@ -1,5 +1,5 @@
 ```
-$ copilot version
+$ copilot version [flags]
 ```
 
 ## What does it do?
