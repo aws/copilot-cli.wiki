@@ -1,29 +1,29 @@
 ```bash
-$ ecs-preview init
+$ copilot init
 ```
 
 ## What does it do? 
-`ecs-preview init` is your starting point if you want to deploy your container app on ECS. Run it within a directory with your Dockerfile, and `init` will ask you questions about your application so we can get it up and running quickly. 
+`copilot init` is your starting point if you want to deploy your container app on Amazon ECS. Run it within a directory with your Dockerfile, and `init` will ask you questions about your application so we can get it up and running quickly. 
 
-After you answer all the questions, `ecs-preview init` will set up an ECR repository for you and ask you if you'd like to deploy. If you opt to deploy, it'll create a new `test` environment (complete with a networking stack and roles), build your Dockerfile, push it to Amazon ECR, and deploy your app. 
+After you answer all the questions, `copilot init` will set up an ECR repository for you and ask you if you'd like to deploy. If you opt to deploy, it'll create a new `test` environment (complete with a networking stack and roles), build your Dockerfile, push it to Amazon ECR, and deploy your service. 
 
-If you have an existing project, and want to add another application to that project, you can run `ecs-preview init` - and you'll be prompted to select an existing project to add your app to. 
+If you have an existing app, and want to add another service to that app, you can run `copilot init` - and you'll be prompted to select an existing app to add your app to. 
 
 ## What are the flags?
 
-Like all commands in the ECS CLI v2, if you don't provide required flags, we'll prompt you for all the information we need to get you going. You can skip the prompts by providing information via flags:
+Like all commands in the copilot CLI, if you don't provide required flags, we'll prompt you for all the information we need to get you going. You can skip the prompts by providing information via flags:
 
 ```sh
   -a, --app string          Name of the application.
-  -t, --app-type string     Type of application to create.
-      --deploy              Deploy your application to a "test" environment.
+      --deploy              Deploy your service to a "test" environment.
   -d, --dockerfile string   Path to the Dockerfile.
   -h, --help                help for init
-      --port uint16         Optional. The port on which your Dockerfile listens.
-      --profile string      Name of the AWS profile to use for deploying. (default is "default")
-  -p, --project string      Name of the project.
-      --tag string          Optional. The application's image tag.
-```
+      --port uint16         Optional. The port on which your service listens.
+      --profile string      Name of the profile. (default "default")
+  -s, --svc string          Name of the service.
+  -t, --svc-type string     Type of service to create. Must be one of:
+                            "Load Balanced Web Service", "Backend Service"
+      --tag string          Optional. The service's image tag.```
 
 ## What does it look like?
-![Running ecs-cli init](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/ecs-init.svg?sanitize=true)
+![Running copilot init](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/ecs-init.svg?sanitize=true)
