@@ -19,23 +19,23 @@ __Commands__
     * [`init`](init-command)
 * Develop 🔧
     * app
-        * [`init`](project-init-command)
-        * [`ls`](project-ls-command)
-        * [`show`](project-show-command)
-        * [`delete`](project-delete-command)
+        * [`init`](app-init-command)
+        * [`ls`](app-ls-command)
+        * [`show`](app-show-command)
+        * [`delete`](app-delete-command)
     * env
         * [`init`](env-init-command)
         * [`ls`](env-ls-command)
         * [`delete`](env-delete-command)
     * svc
-        * [`init`](app-init-command)
-        * [`show`](app-show-command)
-        * [`ls`](app-ls-command)
-        * [`logs`](app-logs-command)
-        * [`status`](app-status-command)
-        * [`package`](app-package-command)
-        * [`deploy`](app-deploy-command)
-        * [`delete`](app-delete-command)
+        * [`init`](svc-init-command)
+        * [`show`](svc-show-command)
+        * [`ls`](svc-ls-command)
+        * [`logs`](svc-logs-command)
+        * [`status`](svc-status-command)
+        * [`package`](svc-package-command)
+        * [`deploy`](svc-deploy-command)
+        * [`delete`](svc-delete-command)
 * Release 🚀
     * pipeline
         * `init`
