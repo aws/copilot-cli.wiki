@@ -1,18 +1,21 @@
 ```bash
-$ ecs-preview app delete
+$ copilot app delete
 ```
 
 ## What does it do?
 
-`ecs-preview app delete` deletes an application from your project, including all your app resources as well as your local app repository.
+`copilot app delete` deletes all resources associated with an application.
 
 ## What are the flags?
 
 ```bash
--e, --env string    Name of the environment.
--h, --help          help for delete
--n, --name string   Name of the application.
-    --yes           Skips confirmation prompt.
+    --env-profiles stringToString   Optional. Environments and the profile to use to delete the environment. (default [])
+-h, --help                          help for delete
+    --yes                           Skips confirmation prompt.
 ```
 
-## What does it look like?
+## Examples
+Force delete the application with environments "test" and "prod".
+```bash
+$ copilot app delete --yes --env-profiles test=default,prod=prod-profile
+```
