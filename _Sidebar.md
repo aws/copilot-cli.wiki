@@ -38,8 +38,9 @@ __Commands__
         * [`delete`](svc-delete-command)
 * Release 🚀
     * pipeline
-        * `init`
-        * `update`
+        * [`init`](pipeline-init-command)
+        * [`update`](pipeline-update-command)
+        * [`delete`](pipeline-delete-command)
     * [`deploy`](deploy-command)
 * Settings ⚙️
     * [`version`](version-command)
