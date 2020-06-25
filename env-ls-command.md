@@ -1,17 +1,20 @@
 ```bash
-$ ecs-preview env ls
+$ copilot env ls [flags]
 ```
 
 ## What does it do?
-`ecs-preview env ls` lists all the environments in your project.
+`copilot env ls` lists all the environments in your application.
 
 ## What are the flags?
-```
-  -h, --help   help for ls
-      --json   Optional. Outputs in JSON format.
+```bash
+-h, --help   help for ls
+    --json   Optional. Outputs in JSON format.
+-a, --app string   Name of the application.
 ```
 You can use the `--json` flag if you'd like to programmatically parse the results.
 
-## What does it look like?
-
-![Running ecs-cli env ls](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/env-ls.svg?sanitize=true)
+## Examples
+Lists all the environments for the frontend application.
+```bash
+$ copilot env ls -a frontend
+```
