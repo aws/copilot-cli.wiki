@@ -7,7 +7,7 @@ $ copilot app init [name]
 
 After you answer the questions, the CLI creates AWS Identity and Access Management roles to manage the [release infrastructure](https://github.com/aws/copilot-cli/wiki/Infrastructure#release-infrastructure) for your services. You'll also see a new sub-directory created under your working directory: `copilot/`. The `copilot` directory will hold the manifest files and additional infrastructure for your services.
 
-Typically, you don't need to run `app init` (`init` does all the same work) unless you want to use a custom domain name. 
+Typically, you don't need to run `app init` (`init` does all the same work) unless you want to use a custom domain name or AWS tags. 
 
 ## What are the flags?
 Like all commands in the Copilot CLI, if you don't provide required flags, we'll prompt you for all the information we need to get you going. You can skip the prompts by providing information via flags:
