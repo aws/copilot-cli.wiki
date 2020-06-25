@@ -1,5 +1,5 @@
 ```bash
-$ copilot app ls
+$ copilot app ls [flags]
 ```
 
 ## What does it do?
