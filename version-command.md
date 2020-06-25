@@ -7,5 +7,5 @@ $ copilot version [flags]
 
 ## What are the flags?
 ```bash
-  -h, --help   help for version
+-h, --help   help for version
 ```
