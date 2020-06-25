@@ -11,3 +11,9 @@ $ copilot app ls
 ```bash
 -h, --help             help for ls
 ```
+
+## Examples
+List all the applications in your account and region.
+```bash
+$ copilot app ls
+```
