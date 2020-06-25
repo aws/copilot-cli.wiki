@@ -6,6 +6,24 @@ $ copilot svc package
 
 `copilot svc package` produces the CloudFormation template(s) used to deploy a service to an environment.
 
+## Examples
+
+Print the CloudFormation template for the "frontend" service parametrized for the "test" environment.
+
+`$ copilot svc package -n frontend -e test`
+
+Write the CloudFormation stack and configuration to a "infrastructure/" sub-directory instead of printing.
+
+## Example
+
+Write the CloudFormation stack and configuration to a "infrastructure/" sub-directory instead of printing.
+
+```bash
+$ copilot svc package -n frontend -e test --output-dir ./infrastructure
+$ ls ./infrastructure
+frontend.stack.yml      frontend-test.config.yml
+```
+
 ## What are the flags?
 
 ```bash
