@@ -1,5 +1,5 @@
 ```bash
-$ copilot app delete
+$ copilot app delete [flags]
 ```
 
 ## What does it do?
