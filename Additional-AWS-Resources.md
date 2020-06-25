@@ -88,7 +88,7 @@ Outputs:
     Description: "The name of this DynamoDB."
     Value: !Ref MyTable
 
-  # You also need to output the IAM ManagedPolicy so that Copilot can inject it to your ECS task role.
+  # 1. You also need to output the IAM ManagedPolicy so that Copilot can inject it to your ECS task role.
   MyTableAccessPolicyArn:
     Description: "The ARN of the ManagedPolicy to attach to the task role."
     Value: !Ref MyTableAccessPolicy
