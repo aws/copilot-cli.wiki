@@ -26,7 +26,7 @@ For example: `$ copilot app init --resource-tags department=MyDept,team=MyTeam`
 Create a new application named "my-app".
 ```bash
 $ copilot app init my-app
-``
+```
 Create a new application with an existing domain name in Amazon Route53.
 ```bash
 $ copilot app init --domain example.com
