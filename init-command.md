@@ -23,7 +23,8 @@ Like all commands in the copilot CLI, if you don't provide required flags, we'll
   -s, --svc string          Name of the service.
   -t, --svc-type string     Type of service to create. Must be one of:
                             "Load Balanced Web Service", "Backend Service"
-      --tag string          Optional. The service's image tag.```
+      --tag string          Optional. The service's image tag.
+```
 
 ## What does it look like?
 ![Running copilot init](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/ecs-init.svg?sanitize=true)
