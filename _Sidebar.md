@@ -15,9 +15,9 @@ __Developing__
 
 __Commands__
 
-* Getting Started ✨
+* Getting Started 🌱
     * [`init`](init-command)
-* Develop 🔧
+* Develop ✨
     * app
         * [`init`](app-init-command)
         * [`ls`](app-ls-command)
