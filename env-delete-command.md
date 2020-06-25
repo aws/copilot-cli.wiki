@@ -2,12 +2,12 @@
 $ copilot env delete [flags]
 ```
 
-### What does it do?
+## What does it do?
 `copilot env delete` deletes an environment from your application. If there are running applications in your environment, you first need to run [`copilot svc delete`](https://github.com/aws/copilot-cli/wiki/svc-delete-command).
 
 After you answer the questions, you should see the AWS CloudFormation stack for your environment gone.
 
-### What are the flags?
+## What are the flags?
 ```bash
 -h, --help             help for delete
 -n, --name string      Name of the environment.
