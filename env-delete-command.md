@@ -13,7 +13,7 @@ After you answer the questions, you should see the AWS CloudFormation stack for 
 -n, --name string      Name of the environment.
     --profile string   Name of the profile.
     --yes              Skips confirmation prompt.
--a, --app string   Name of the application.
+-a, --app string       Name of the application.
 ```
 ## Examples
 Delete the "test" environment.
