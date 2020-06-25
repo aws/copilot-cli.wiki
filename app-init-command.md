@@ -1,5 +1,5 @@
 ```bash
-$ copilot app init [name]
+$ copilot app init [name] [flags]
 ```
 
 ## What does it do?
@@ -21,3 +21,17 @@ The `--domain` flag allows you to specify a domain name registered with Amazon R
 
 The `--resource-tags` flags allows you to add your custom [tags](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html) to all the resources in your app.
 For example: `$ copilot app init --resource-tags department=MyDept,team=MyTeam`
+
+## Examples
+Create a new application named "my-app".
+```bash
+$ copilot app init my-app
+``
+Create a new application with an existing domain name in Amazon Route53.
+```bash
+$ copilot app init --domain example.com
+```
+Create a new application with resource tags.
+```bash
+$ copilot app init --resource-tags department=MyDept,team=MyTeam
+```
