@@ -1,10 +1,10 @@
 ```bash
-$ ecs-preview app ls
+$ copilot app ls
 ```
 
 ## What does it do?
 
-`ecs-preview app ls` lists all the applications in a project.
+`copilot app ls` lists all the existing applications.
 
 ## What are the flags?
 
