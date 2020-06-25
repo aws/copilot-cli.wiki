@@ -4,15 +4,12 @@ $ copilot app ls
 
 ## What does it do?
 
-`copilot app ls` lists all the existing applications.
+`copilot app ls` lists all the Copilot applications in your account.
 
 ## What are the flags?
 
 ```bash
 -h, --help             help for ls
-    --json             Optional. Outputs in JSON format.
-    --local            Only show applications in the current directory.
--p, --project string   Name of the project.
 ```
 
 ## What does it look like?
