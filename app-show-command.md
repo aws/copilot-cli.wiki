@@ -15,7 +15,7 @@ $ copilot app show
 ```
 
 ## Examples
-Shows info about the application "my-app"
+Shows info about the application "my-app".
 ```bash
 $ copilot app show -n my-app
 ```
