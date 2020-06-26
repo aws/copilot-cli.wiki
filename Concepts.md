@@ -26,3 +26,8 @@ An Application is a collection of services and environments. When you get starte
 Now that you've got an application with a few services deployed to a couple of environments, staying on top of those deployments can become tricky. Copilot can help by setting up a release pipeline that deploys your service whenever you push to your git repositry. When a push is detected, your pipeline will build your service, push the image to ECR, and deploy to your environments.
 
 A common pattern is to set up a pipeline for a particular service that deploys to a test environment, runs automated testing, then deploys to the production environment.
+-------
+* [Services](/Services)
+* [Environments](/Environments)
+* [Applications](/Applications)
+* [Pipelines](/Pipelines)
