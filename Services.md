@@ -101,8 +101,8 @@ The environment section lets you overwrite any value in your manifest based on t
 
 Once you've set up your service, you can deploy it (and any changes to your manifest) by running the deploy command:
 
-```yaml
-copilot deploy
+```bash
+$ copilot deploy
 ```
 
 Running this command will:
