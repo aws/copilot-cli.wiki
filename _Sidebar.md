@@ -3,6 +3,7 @@ __Copilot CLI__
 * [Getting Started](Getting-Started)
 * Concepts
   * [Applications](Applications)
+  * [Environments](Environments)
 * [Service Types](App-Types)
 * [Manifests](Manifests)
 * Permissions
