@@ -5,10 +5,10 @@ __Copilot CLI__
   * [Applications](Applications)
   * [Environments](Environments)
   * [Services](Services)
+  * [Pipelines](Pipelines)
 * [Service Types](App-Types)
 * [Manifests](Manifests)
 * Permissions
-* [Pipelines](Pipelines)
 
 __Developing__
 * [Environment Vars](https://github.com/aws/amazon-ecs-cli-v2/wiki/Developing-With-Environment-Variables)
