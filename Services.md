@@ -7,7 +7,7 @@ Copilot will build your image, push it to Amazon ECR and set up all the infrastr
 Creating a service to run your containers on AWS can be done in a few ways. The easiest way is by running the _init_ command from the same directory as your Dockerfile.
 
 ```bash
-copilot init
+$ copilot init
 ```
 
 You'll be asked which application do you want this service to be a part of (or to create an application if there isn't one). Copilot will then ask about the __type__ of service you're trying to build.
