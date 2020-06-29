@@ -60,7 +60,7 @@ image:
   # Port exposed through your container to route traffic to it.
   port: 8080
 
-  #Optional, this field can be omitted. Configuration for your container healthcheck.
+  #Optional. Configuration for your container healthcheck.
   healthcheck:
     # The command the container runs to determine if it's healthy.
     command: ["CMD-SHELL", "curl -f http://localhost:8080 || exit 1"]
