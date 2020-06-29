@@ -63,6 +63,7 @@ $ copilot app delete --env-profiles test=default
 ```
 
 <img width="738" alt="delete" src="https://user-images.githubusercontent.com/879348/86040380-c9fc3b00-b9f8-11ea-87c2-6d42518d39dd.png">
+
 ## Congratulations!
 
 Congratulations! You have learned how to setup, deploy, and delete your container application to Amazon ECS using AWS Copilot. AWS Copilot is a command line tool that helps you develop, release and operate your container apps on AWS. 
