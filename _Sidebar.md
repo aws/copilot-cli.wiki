@@ -6,7 +6,7 @@ __Copilot CLI__
   * [Environments](Environments)
   * [Services](Services)
   * [Pipelines](Pipelines)
-* [Service Types](App-Types)
+* [Service Types](Service-Types)
 * [Manifests](Manifests)
 
 __Developing__
