@@ -16,7 +16,7 @@ Otherwise you can just clone our sample repository. In your terminal, copy and p
 
 
 ```bash
-$ git clone  https://github.com/aws-samples/aws-copilot-sample-service example
+$ git clone https://github.com/aws-samples/aws-copilot-sample-service example
 $ cd example
 ```
 
@@ -24,7 +24,7 @@ $ cd example
 
 Now this is where the fun starts! We have our service code and our Dockerfile and we want to get it deployed to AWS. Let’s have AWS Copilot help us do just that!
 
-From within your code directory run
+From within your code directory run:
 
 ```bash
 $ copilot init
