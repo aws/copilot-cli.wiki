@@ -76,10 +76,10 @@ memory: 512
 # Number of tasks that should be running in your service.
 count: 1
 
-variables:                    # Pass environment variables as key value pairs.
+variables:                    # Optional. Pass environment variables as key value pairs.
   LOG_LEVEL: info
 
-secrets:                      # Pass secrets from AWS Systems Manager (SSM) Parameter Store.
+secrets:                      # Optional. Pass secrets from AWS Systems Manager (SSM) Parameter Store.
   GITHUB_TOKEN: GITHUB_TOKEN  # The key is the name of the environment variable, the value is the name of the SSM      parameter.
 
 # Optional. You can override any of the values defined above by environment.
