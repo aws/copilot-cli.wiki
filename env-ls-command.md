@@ -18,3 +18,7 @@ Lists all the environments for the frontend application.
 ```bash
 $ copilot env ls -a frontend
 ```
+
+## What does it look like?
+
+![Running copilot env ls](https://raw.githubusercontent.com/kohidave/copilot-demos/master/env-ls.svg?sanitize=true)
