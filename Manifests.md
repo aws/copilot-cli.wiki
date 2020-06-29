@@ -1,6 +1,6 @@
-The ECS CLI manifest describes the application’s infrastructure as code. It is a file generated from `ecs-preview init` or `ecs-preview app init` that AWS CloudFormation can understand. Unlike raw CloudFormation templates, the manifest describes the _architecture_ of the application and not the individual resources in its infrastructure.
+The AWS Copilot CLI manifest describes the service’s architecture as infrastructure-as-code. It is a file generated from `copilot init` or `copilot svc init` that gets transpiled to an AWS CloudFormation template. Unlike raw CloudFormation templates, the manifest allows you to configure the most common settings for the _architecture_ of your service and not the individual resources.
 
-Manifest files are stored under the `ecs-project/{app name}` directory.
+Manifest files are stored under the `copilot/<your service name>/` directory.
 
 ## Load Balanced Web App
 List of all available properties for a `'Load Balanced Web App'` manifest.
