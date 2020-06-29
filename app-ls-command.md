@@ -17,3 +17,7 @@ List all the applications in your account and region.
 ```bash
 $ copilot app ls
 ```
+
+## What does it look like?
+
+![Running copilot init](https://raw.githubusercontent.com/kohidave/copilot-demos/master/app-ls.svg?sanitize=true)
