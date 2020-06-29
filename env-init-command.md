@@ -29,3 +29,6 @@ Creates a prod-iad environment using your "prod-admin" AWS profile.
 ```bash
 $ copilot env init --name prod-iad --profile prod-admin --prod
 ```
+
+## What does it look like?
+![Running copilot env init](https://raw.githubusercontent.com/kohidave/copilot-demos/master/env-init.svg?sanitize=true)
