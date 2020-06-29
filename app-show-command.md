@@ -19,3 +19,7 @@ Shows info about the application "my-app".
 ```bash
 $ copilot app show -n my-app
 ```
+
+## What does it look like?
+
+![Running copilot app show](https://raw.githubusercontent.com/kohidave/copilot-demos/master/app-show.svg?sanitize=true)
