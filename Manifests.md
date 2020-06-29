@@ -1,26 +1,28 @@
-The AWS Copilot CLI manifest describes the service’s architecture as infrastructure-as-code. It is a file generated from `copilot init` or `copilot svc init` that gets transpiled to an AWS CloudFormation template. Unlike raw CloudFormation templates, the manifest allows you to configure the most common settings for the _architecture_ of your service and not the individual resources.
+The AWS Copilot CLI manifest describes the service’s architecture as infrastructure-as-code. 
+
+It is a file generated from `copilot init` or `copilot svc init` that gets converted to a AWS CloudFormation template. Unlike raw CloudFormation templates, the manifest allows you to focus on the most common settings for the _architecture_ of your service and not the individual resources.
 
 Manifest files are stored under the `copilot/<your service name>/` directory.
 
-## Load Balanced Web App
-List of all available properties for a `'Load Balanced Web App'` manifest.
+## Load Balanced Web Service
+List of all available properties for a `'Load Balanced Web Service'` manifest.
 ```yaml
-# Your application name will be used in naming your resources like log groups, services, etc.
-name: api
-# The "architecture" of the application you're running.
-type: Load Balanced Web App
+# Your service name will be used in naming your resources like log groups, ECS services, etc.
+name: frontend
+# The "architecture" of the service you're running.
+type: Load Balanced Web Service
 
 image:
-  # Path to your application's Dockerfile.
+  # Path to your service's Dockerfile.
   build: api/Dockerfile
   # Port exposed through your container to route traffic to it.
   port: 80
 
 http:
-  # Requests to this path will be forwarded to your service. lb-url.com/api/* will be forwarded
-  # to your service.
-  path: 'api'
-  # The path the LoadBalancer will call to make sure your app is healthy. The default is "/"
+  # Requests to this path will be forwarded to your service. 
+  # To match all requests you can use the "/" path. 
+  path: '/'
+  # You can specify a custom health check path. The default is "/"
   # healthcheck: "/"
 
 # Number of CPU units for the task.
