@@ -20,4 +20,4 @@ $ copilot app ls
 
 ## What does it look like?
 
-![Running copilot init](https://raw.githubusercontent.com/kohidave/copilot-demos/master/app-ls.svg?sanitize=true)
+![Running copilot ls](https://raw.githubusercontent.com/kohidave/copilot-demos/master/app-ls.svg?sanitize=true)
