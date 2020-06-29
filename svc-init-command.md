@@ -30,3 +30,7 @@ Each service type has its own optional and required flags besides the common req
 To create a "frontend" load balanced web service you could run:  
 
 `$ copilot svc init --name frontend --app-type "Load Balanced Web Service" --dockerfile ./frontend/Dockerfile`
+
+## What does it look like?
+
+![Running copilot svc init](https://raw.githubusercontent.com/kohidave/copilot-demos/master/svc-init.svg?sanitize=true)
