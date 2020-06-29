@@ -14,3 +14,7 @@ $ copilot svc ls
       --json         Optional. Outputs in JSON format.
       --local        Only show services in the workspace.
 ```
+
+## What does it look like?
+
+![Running copilot svc ls](https://raw.githubusercontent.com/kohidave/copilot-demos/master/svc-ls.svg?sanitize=true)
