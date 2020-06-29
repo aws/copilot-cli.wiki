@@ -37,10 +37,10 @@ $ copilot init
 The next thing we’re going to do is answer a few questions from Copilot. Copilot will use these questions to help us choose the best AWS infrastructure for your service. There’s only a few so let’s go through them:
 
 
-1. *“What would you like to name your application”* - an application is a collection of services. In this example we’ll only have one service in our app, but if you wanted to have a multi-service app, Copilot makes that easy. Let’s call this app **example-app. **
-2. *“Which service type best represents your service's architecture?” - *Copilot is asking us what we want our service to do - do we want it to service traffic? Do we want it to be a private backend service? For us, we want our app to be accessible from the web, so let's hit enter and select **Load Balanced Web Service**.
-3. *“What do you want to name this Load Balanced Web Service?” *- now what should we call our service in our app? Be as creative as you want - but I recommend naming this service **front-end.**
-4. *“Which Dockerfile would you like to use for front-end?” *- go ahead and choose the default Dockerfile here. This is the service that Copilot will build and deploy for you. 
+1. _“What would you like to name your application”_ - an application is a collection of services. In this example we’ll only have one service in our app, but if you wanted to have a multi-service app, Copilot makes that easy. Let’s call this app **example-app**.
+2. _“Which service type best represents your service's architecture?”_ - Copilot is asking us what we want our service to do - do we want it to service traffic? Do we want it to be a private backend service? For us, we want our app to be accessible from the web, so let's hit enter and select **Load Balanced Web Service**.
+3. _“What do you want to name this Load Balanced Web Service?”_ - now what should we call our service in our app? Be as creative as you want - but I recommend naming this service **front-end**.
+4. _“Which Dockerfile would you like to use for front-end?”_ - go ahead and choose the default Dockerfile here. This is the service that Copilot will build and deploy for you. 
 
 Once you choose your Dockerfile, Copilot will start setting up the AWS infrastructure to manage your service. 
 <img width="826" alt="init" src="https://user-images.githubusercontent.com/879348/86040314-ab963f80-b9f8-11ea-8de6-c8caea8f6abf.png">
