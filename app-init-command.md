@@ -37,4 +37,4 @@ $ copilot app init --resource-tags department=MyDept,team=MyTeam
 ```
 ## What does it look like?
 
-![Running copilot app init](https://raw.githubusercontent.com/kohidave/copilot-demos/master/app-init.svg?sanitize=true)
+![Running copilot app init](https://raw.githubusercontent.com/kohidave/copilot-demos/master/app-init.edited.svg?sanitize=true)
