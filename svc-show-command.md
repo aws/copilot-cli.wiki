@@ -15,3 +15,7 @@ $ copilot svc show
   -n, --name string   Name of the service.
       --resources     Optional. Show the resources in your service.
 ```
+
+## What does it look like?
+
+![Running copilot svc show](https://raw.githubusercontent.com/kohidave/copilot-demos/master/svc-show.svg?sanitize=true)
