@@ -11,7 +11,7 @@ An internet-facing service that's behind a load balancer, orchestrated by Amazon
 * **Public API**. A "front-end" API app that fans-out to other backend applications.
 
 #### Architecture
-![lb-web-app](https://user-images.githubusercontent.com/879348/69385723-20d8af80-0c75-11ea-9521-ddd361a0cf64.png)
+![lb-web-service-infra](https://user-images.githubusercontent.com/879348/86045951-39762880-ba01-11ea-9a47-fc9278600154.png)
 
 ## Backend Service
 
