@@ -27,4 +27,4 @@ Like all commands in the copilot CLI, if you don't provide required flags, we'll
 ```
 
 ## What does it look like?
-![Running copilot init](https://raw.githubusercontent.com/kohidave/ecs-cliv2-demos/master/ecs-init.svg?sanitize=true)
+![Running copilot init](https://raw.githubusercontent.com/kohidave/copilot-demos/master/init-no-deploy.svg?sanitize=true)
