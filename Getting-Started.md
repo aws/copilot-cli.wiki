@@ -51,8 +51,10 @@ Once Copilot finishes setting up the infrastructure to manage your app, you’ll
 Now we can wait a few minutes ⏳ while Copilot sets up all the resources needed to run your service. After all the infrastructure for your service is set up, Copilot will build your image and push it to Amazon ECR, and start deploying to Amazon ECS. 
 
 After your deployment completes your service will be up and running on AWS Fargate and Copilot will print a link to the URL 🎉! 
+
 <img width="834" alt="deploy" src="https://user-images.githubusercontent.com/879348/86040356-be107900-b9f8-11ea-82cd-3bf2a5eb5c9d.png">
-## Cleaning up:
+
+## Cleaning up
 
 Now that you've deployed your service, let's go ahead and run `copilot app delete` - this will delete all the resources Copilot set up for your application, including your ECS Service and the ECR Repository. To delete everything run:
 
