@@ -8,6 +8,8 @@ You’ll need a few things to use AWS Copilot - the AWS Copilot binary, AWS CLI,
 
 Follow our instructions here on how to set up and configure all these tools. 
 
+Make sure that you have a `default` profile! Run `aws configure` to set one up!
+
 ## Step 2: Download some code to deploy
 
 In this example, we’ll be using a sample app that’s just a simple static website - but if you already have something you’d like to deploy, just open your terminal and `cd` into your Dockerfile’s directory. 
