@@ -1,4 +1,4 @@
-You can install AWS Copilot through homebrew or by downloading the binaries directly.
+You can install AWS Copilot through [Homebrew](https://brew.sh/) or by downloading the binaries directly.
 
 ## Homebrew 🍻
 
