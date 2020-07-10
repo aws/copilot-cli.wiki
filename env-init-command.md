@@ -3,7 +3,7 @@ $ copilot env init [flags]
 ```
 
 ## What does it do?
-`ecs-preview env init` creates a new [environment](https://github.com/aws/copilot-cli/wiki/Infrastructure#environments) where your services will live.
+`copilot env init` creates a new [environment](https://github.com/aws/copilot-cli/wiki/Infrastructure#environments) where your services will live.
 
 After you answer the questions, the CLI creates the common infrastructure that's shared between your services such as a VPC, an Application Load Balancer, and an ECS Cluster.
 
