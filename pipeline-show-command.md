@@ -22,4 +22,4 @@ $ copilot pipeline show --app myapp --resources
 
 ## What does it look like?
 
-![Running copilot app show](https://raw.githubusercontent.com/kohidave/copilot-demos/master/pipeline-show.svg?sanitize=true)
+![Running copilot pipeline show](https://raw.githubusercontent.com/kohidave/copilot-demos/master/pipeline-show.svg?sanitize=true)
