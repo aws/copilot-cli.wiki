@@ -18,3 +18,7 @@ Shows status of the pipeline "pipeline-myapp-myrepo".
 ```bash
 $ copilot pipeline status -n pipeline-myapp-myrepo
 ```
+
+## What does it look like?
+
+![Running copilot pipeline status](https://raw.githubusercontent.com/kohidave/copilot-demos/master/pipeline-status.svg?sanitize=true)
