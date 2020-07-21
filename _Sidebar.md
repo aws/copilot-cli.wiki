@@ -29,6 +29,7 @@ __Commands__
     * env
         * [`init`](env-init-command)
         * [`ls`](env-ls-command)
+        * [`show`](env-show-command)
         * [`delete`](env-delete-command)
     * svc
         * [`init`](svc-init-command)
@@ -43,6 +44,8 @@ __Commands__
     * pipeline
         * [`init`](pipeline-init-command)
         * [`update`](pipeline-update-command)
+        * [`show`](pipeline-show-command)
+        * [`status`](pipeline-status-command)
         * [`delete`](pipeline-delete-command)
     * [`deploy`](deploy-command)
 * Settings ⚙️
