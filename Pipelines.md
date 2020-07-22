@@ -83,6 +83,9 @@ source:
 stages:
     - # The name of the environment to deploy to.
       name: test
+      test_commands:
+        - make test
+        - echo "woo! Tests passed"
     - # The name of the environment to deploy to.
       name: prod
 ```
