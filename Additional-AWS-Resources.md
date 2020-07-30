@@ -4,6 +4,11 @@ Additional AWS resources, referred as "addons" in the CLI, are any additional AW
 
 ## How to create an addon?
 
+Copilot provides the following commands to help you create certain kinds of addons:
+* [`storage init`](storage-init-command) will create a DynamoDB table or S3 bucket.
+
+For other types of addons, you can add your own custom Cloudformation templates according to the following instructions.
+
 Let's say you have a service named `webhook` in your workspace:
 ```bash
 .
@@ -11,7 +16,7 @@ Let's say you have a service named `webhook` in your workspace:
     └── webhook
         └── manifest.yml
 ```
-And you want to add a DynamoDB table to `webhook`. Then under the `webhook/` directory, create a new `addons/` directory and add a CloudFormation template for your table.
+And you want to add a custom DynamoDB table to `webhook`. Then under the `webhook/` directory, create a new `addons/` directory and add a CloudFormation template for your instance.
 ```bash
 .
 └── copilot
@@ -20,7 +25,7 @@ And you want to add a DynamoDB table to `webhook`. Then under the `webhook/` dir
         │   └── mytable-ddb.yaml
         └── manifest.yaml
 ```
-Typically each file under the `addons/` directory represents a separate addon and is represented as an AWS CloudFormation (CFN) [template](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html). For example, if we want to also add an S3 bucket addon to our service then we'd create a separate `mybucket-s3.yaml` file.
+Typically each file under the `addons/` directory represents a separate addon and is represented as an AWS CloudFormation (CFN) [template](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html). For example, if we want to also add an S3 bucket addon to our service then we could either run `storage init` or create our own custom, separate `mybucket-s3.yaml` file.
  
 When your service gets deployed, Copilot merges all these files into a single AWS CloudFormation template and creates a nested stack under your service's stack.
 
