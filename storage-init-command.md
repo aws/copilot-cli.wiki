@@ -41,7 +41,7 @@ Create a DynamoDB table with multiple alternate sort keys.
 
 ```
 $ copilot storage init \
-  -n my-table -t DynamoDB -s frontend  \
+  -n my-table -t DynamoDB -s frontend \
   --partition-key Email:S \
   --sort-key UserId:N \
   --lsi Points:N \
