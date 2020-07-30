@@ -48,6 +48,9 @@ __Commands__
         * [`status`](pipeline-status-command)
         * [`delete`](pipeline-delete-command)
     * [`deploy`](deploy-command)
+* Addons 🧸
+    * storage
+        * [`init`](storage-init-command)
 * Settings ⚙️
     * [`version`](version-command)
     * [`completion`](completion-command)
