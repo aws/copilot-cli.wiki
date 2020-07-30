@@ -28,15 +28,25 @@ DynamoDB Flags
 ## How can I use it? 
 Create an S3 bucket named "my-bucket" attached to the "frontend" service.
 
-```$ copilot storage init -n my-bucket -t S3 -s frontend```
-
+```
+$ copilot storage init -n my-bucket -t S3 -s frontend
+```
 Create a basic DynamoDB table named "my-table" attached to the "frontend" service with a sort key specified.
 
-```$ copilot storage init -n my-table -t DynamoDB -s frontend --partition-key Email:S --sort-key UserId:N --no-lsi```
+```
+$ copilot storage init -n my-table -t DynamoDB -s frontend --partition-key Email:S --sort-key UserId:N --no-lsi
+```
 
 Create a DynamoDB table with multiple alternate sort keys.
 
-```$ copilot storage init -n my-table -t DynamoDB -s frontend --partition-key Email:S --sort-key UserId:N --lsi Points:N --lsi Goodness:N```
+```
+$ copilot storage init \
+  -n my-table -t DynamoDB -s frontend  \
+  --partition-key Email:S \
+  --sort-key UserId:N \
+  --lsi Points:N \
+  --lsi Goodness:N
+```
 
 
 ## What happens under the hood?
