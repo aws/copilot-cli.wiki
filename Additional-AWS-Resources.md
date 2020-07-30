@@ -2,12 +2,16 @@
 
 Additional AWS resources, referred as "addons" in the CLI, are any additional AWS services that a [service manifest](https://github.com/aws/copilot-cli/wiki/Manifests) does not integrate by default. For example, an addon can be a DynamoDB table or S3 bucket that your service needs to read or write to.
 
-## How to create an addon?
+## How do I add an S3 bucket or DDB Table?
 
 Copilot provides the following commands to help you create certain kinds of addons:
 * [`storage init`](storage-init-command) will create a DynamoDB table or S3 bucket.
 
-For other types of addons, you can add your own custom Cloudformation templates according to the following instructions.
+You can run `copilot storage init` from your workspace and be guided through some questions to help you set up these resources.
+
+## How to create an addon?
+
+For other types of addons, you can add your own custom CloudFormation templates according to the following instructions.
 
 Let's say you have a service named `webhook` in your workspace:
 ```bash
