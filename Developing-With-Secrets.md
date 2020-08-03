@@ -6,13 +6,20 @@ Secrets are sensitive bits of information like OAuth tokens, secret keys or API 
 
 Adding secrets currently requires you to store your secret as a secure string in [AWS Systems Manager Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) (SSM), then add a reference to the SSM parameter to your [manifest](https://github.com/aws/amazon-ecs-cli-v2/wiki/Manifests). 
 
-We'll walk through an example where we want to store a secret called `GH_WEBHOOK_SECRET` with the value `secretvalue1234`. First, store the secret in SSM like so:
+We'll walk through an example where we want to store a secret called `GH_WEBHOOK_SECRET` with the value `secretvalue1234`. 
+
+First, store the secret in SSM like so:
 
 ```sh
-aws ssm put-parameter --name GH_WEBHOOK_SECRET --value secretvalue1234 --type SecureString --overwrite master
+aws ssm put-parameter --name GH_WEBHOOK_SECRET --value secretvalue1234 --type SecureString\
+  --tags Key=copilot-environment,Value=${ENVIRONMENT_NAME} Key=copilot-application,Value=${APP_NAME}
 ```
 
-This will store the value `secretvalue1234` into the SSM parameter `GH_WEBHOOK_SECRET`. Next, we'll modify our manifest file to pass in this value:
+This will store the value `secretvalue1234` into the SSM parameter `GH_WEBHOOK_SECRET` as a secret. 
+
+⚠️&nbsp; It's important to replace the `${ENVIRONMENT_NAME}` and `${APP_NAME}` with the Copilot application and environment you want to have access to this secret. Copilot uses these tags to limit access to this secret.  
+
+Next, we'll modify our manifest file to pass in this value:
 
 ```yaml
 secrets:                      
