@@ -27,6 +27,8 @@ $ copilot deploy
 ```
 We **do not** recommend using the environment variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN` directly to look up your application's metadata because if they're overridden or expired then Copilot will not be able to look up your services or environments. 
 
+To learn more on all the supported `config` file settings: [Configuration and credential file settings](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html#cli-configure-files-settings).
+
 ## Environment credentials
 Copilot [environments](https://github.com/aws/copilot-cli/wiki/Environments) can be created in separate AWS accounts and regions than your application. While initializing an environment, Copilot will prompt you if you'd like to use temporary credentials or a named profile to create your environment:
 ```bash
