@@ -1,4 +1,4 @@
-This section explains our recommendations for using credentials with the AWS Copilot CLI.
+This section explains our recommendations around credentials with the AWS Copilot CLI for the best experience.
 
 ## Application credentials
 Copilot uses the AWS credentials from the [default credential provider chain](https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/configuring-sdk.html#specifying-credentials) to store and look up your [application's metadata](https://github.com/aws/copilot-cli/wiki/Applications): which services and environments belong to it. We **recommend using a [named profile](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html)** to store your application's credentials. 
