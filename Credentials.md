@@ -14,7 +14,7 @@ aws_secret_access_key=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 [default]
 region=us-west-2
 ```
-Alternatively, you can set the `AWS_PROFILE` environment variable point to a different named profile. For example, we can have a `[my-app]` profile that can be used for your Copilot application instead of the "default" profile.
+Alternatively, you can set the `AWS_PROFILE` environment variable to point to a different named profile. For example, we can have a `[my-app]` profile that can be used for your Copilot application instead of the "default" profile.
 ```ini
 # ~/.aws/config
 [my-app]
