@@ -41,4 +41,4 @@ Name: prod-iad
   > [profile prod-iad]
   > [profile prod-pdx]
 ```
-Unlike the [Application credentials](#application-credentials) section, the AWS credentials for an environment are only needed for creation or deletion. Therefore, it's safe to use temporary credentials.  
+Unlike the [Application credentials](#application-credentials) section, the AWS credentials for an environment are only needed for creation or deletion. Therefore, it's safe to use the values from temporary environment variables.  
