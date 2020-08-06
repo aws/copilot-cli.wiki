@@ -43,4 +43,4 @@ Name: prod-iad
   > [profile prod-iad]
   > [profile prod-pdx]
 ```
-Unlike the [Application credentials](#application-credentials) section, the AWS credentials for an environment are only needed for creation or deletion. Therefore, it's safe to use the values from temporary environment variables. Instead of using the default credential provider chain, Copilot prompts or takes the credentials as flags because the default chain is reserved for your application credentials.
+Unlike the [Application credentials](#application-credentials) section, the AWS credentials for an environment are only needed for creation or deletion. Therefore, it's safe to use the values from temporary environment variables. Copilot prompts or takes the credentials as flags because the default chain is reserved for your application credentials.
