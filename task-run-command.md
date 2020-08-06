@@ -11,6 +11,10 @@ Generally, the steps involved in task run are:
 3. Create or update your ECS task defitinion
 4. Run and wait for the tasks to start
 
+## Note
+1. Tasks with the same group name share the same set of resources, including CloudFormation stack, ECR repository, CloudWatch log group and task definition.
+2. If the tasks are deployed to a Copilot environment (i.e. by specifying `--env`), only public subnets that are created by that environment will be used. 
+
 ## What are the flags?
 ```
   --app string                     Optional. Name of the application.
@@ -58,7 +62,3 @@ You will be prompted to specify a task group name and an environment for the tas
 
 #### Run a task with a command.
 ```$ copilot task run --command "python migrate-script.py"```
-
-## Note
-1. Tasks with the same group name share the same set of resources, including CloudFormation stack, ECR repository, CloudWatch log group and task definition.
-2. If the tasks are deployed to a Copilot environment (i.e. by specifying `--env`), only public subnets that are created by that environment will be used. 
