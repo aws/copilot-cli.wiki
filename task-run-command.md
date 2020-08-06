@@ -36,7 +36,7 @@ Generally, the steps involved in task run are:
   --subnets strings                Optional. The subnet IDs for the task to use. Can be specified multiple times.
                                    Cannot be specified with 'app', 'env' or 'default'.
   --tag string                     Optional. The container image tag in addition to "latest".
--n, --task-group-name string       The group name of the task. Tasks with the same group name share the same set of resources.
+-n, --task-group-name string       Optional. The group name of the task. Tasks with the same group name share the same set of resources.
   --task-role string               Optional. The role for the task to use.
 ```
 ## Example
