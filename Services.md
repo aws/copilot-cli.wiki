@@ -73,7 +73,39 @@ environments:
 
 ### Image
 
-The image section contains just a few parameters, the location of the Dockerfile and the port exposed. For a Load Balanced Web Service, the port is where traffic is forwarded to. Copilot will auto-populate this field if there's an `EXPOSE` command in your Dockerfile.
+The image section contains parameters relating to the Docker build configuration and exposed port.
+
+#### build
+`build` can be specified either as a string or a map. If you specify a simple string, Copilot interprets it as the path to your Dockerfile. It will assume that the dirname of the string you specify should be the build context. The manifest:
+```yaml
+image:
+  build: path/to/dockerfile
+```
+will result in the following call to `docker build`:
+
+`$ docker build --file path/to/dockerfile path/to`
+
+You can also specify `build` as a map:
+```yaml
+image:
+  build:
+    dockerfile: path/to/dockerfile
+    context: context/dir
+    args:
+      key: value
+```
+In this case, copilot will use the context directory you specified and convert the key-value pairs under `args` to `--build-arg` overrides. The equivalent `docker build` call will be:
+
+`$ docker build --file path/to/dockerfile --build-arg key=value context/dir`
+
+In this case, you can see that Copilot will default to building your Docker image in the context directory you specify. 
+
+You can also omit fields and Copilot will do its best to understand what you mean. For example, if you specify `context` but not `dockerfile`, Copilot will run Docker in the context directory and assume that your Dockerfile is named "Dockerfile." If you specify `dockerfile` but no `context`, Copilot assumes you want to run Docker in the directory that contains `dockerfile`.
+
+All paths are relative to your workspace root. 
+
+#### port
+For a Load Balanced Web Service, the port is where traffic is forwarded to. Copilot will auto-populate this field if there's an `EXPOSE` command in your Dockerfile.
 
 ### HTTP
 
@@ -91,7 +123,7 @@ The variable section includes environment variables that will be passed to your 
 
 ### Secrets
 
-The secrets section let's you pass in secret values to your service as environment variables, securely. In this example, the environment variable `GITHUB_TOKEN` will be set in your service and the value will be extracted from an AWS SSM Parameter named `GH_SECRET_TOKEN`.
+The secrets section lets you pass in secret values to your service as environment variables, securely. In this example, the environment variable `GITHUB_TOKEN` will be set in your service and the value will be extracted from an AWS SSM Parameter named `GH_SECRET_TOKEN`.
 
 ### Environments
 
