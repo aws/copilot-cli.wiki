@@ -5,7 +5,7 @@ $ copilot env init [flags]
 ## What does it do?
 `copilot env init` creates a new [environment](https://github.com/aws/copilot-cli/wiki/Infrastructure#environments) where your services will live.
 
-After you answer the questions, the CLI creates the common infrastructure that's shared between your services such as a VPC, an Application Load Balancer, and an ECS Cluster. Additionally, you can [customize Copilot environment](https://github.com/aws/copilot-cli/wiki/Customized-Environment-Resources) by either configuring the default environment resources or importing existing resources for your environment.
+After you answer the questions, the CLI creates the common infrastructure that's shared between your services such as a VPC, an Application Load Balancer, and an ECS Cluster. Additionally, you can [customize Copilot environment](https://github.com/aws/copilot-cli/wiki/Environments#customize-your-environment) by either configuring the default environment resources or importing existing resources for your environment.
 
 You create environments using a [named profile](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html) to specify which AWS Account and Region you'd like the environment to be in.
 
