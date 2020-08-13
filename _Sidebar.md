@@ -41,6 +41,8 @@ __Commands__
         * [`package`](svc-package-command)
         * [`deploy`](svc-deploy-command)
         * [`delete`](svc-delete-command)
+    * task
+        * [`run`](task-run-command)
 * Release 🚀
     * pipeline
         * [`init`](pipeline-init-command)
