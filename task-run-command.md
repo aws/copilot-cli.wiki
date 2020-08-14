@@ -11,9 +11,10 @@ Generally, the steps involved in task run are:
 3. Create or update your ECS task defitinion
 4. Run and wait for the tasks to start
 
-## Note
+## Notes
 1. Tasks with the same group name share the same set of resources, including CloudFormation stack, ECR repository, CloudWatch log group and task definition.
 2. If the tasks are deployed to a Copilot environment (i.e. by specifying `--env`), only public subnets that are created by that environment will be used. 
+3. 🚨 the `--env` flag only works with environments created with v0.3.0 of Copilot or later. Customers using environments created with v0.2.0 or earlier can update their environment manager role with [this](https://github.com/aws/copilot-cli/blob/mainline/templates/environment/cf/environment-manager-role.yml) policy. 
 
 ## What are the flags?
 ```
