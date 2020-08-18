@@ -17,7 +17,7 @@ aws ssm put-parameter --name GH_WEBHOOK_SECRET --value secretvalue1234 --type Se
 
 This will store the value `secretvalue1234` into the SSM parameter `GH_WEBHOOK_SECRET` as a secret. 
 
-⚠️&nbsp; It's important to replace the `${ENVIRONMENT_NAME}` and `${APP_NAME}` with the Copilot application and environment you want to have access to this secret. Copilot uses these tags to limit access to this secret.  
+> ⚠️&nbsp; **IMPORTANT**  Copilot requires the `copilot-application` and `copilot-environment` tags to limit access to this secret.  It's important to replace the `${ENVIRONMENT_NAME}` and `${APP_NAME}` with the Copilot application and environment you want to have access to this secret.
 
 Next, we'll modify our manifest file to pass in this value:
 
