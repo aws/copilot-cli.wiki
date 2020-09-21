@@ -36,8 +36,8 @@ secrets:                      # Optional. Pass secrets from AWS Systems Manager 
 
 # Optional. You can override any of the values defined above by environment.
 environments:
-  test:
-    count: 2               # Number of tasks to run for the "test" environment.
+  prod:
+    count: 2               # Number of tasks to run for the "prod" environment.
 ```
 * `name`: The name of your service.
 * `type`: The architecture type for your service. [Backend services](https://github.com/aws/copilot-cli/wiki/Service-Types#backend-service) is not reachable from the internet, but can be reached with service discovery from your other services.
@@ -71,3 +71,26 @@ environments:
     * `retries`:  Number of times to retry before container is deemed unhealthy. Default is 2.
     * `timeout`: How long to wait before considering the healthcheck failed in seconds. Default is 5s.
     * `start_period`: Grace period within which to provide containers time to bootstrap before failed health checks count towards the maximum number of retries. Default is 0s.
+
+* `cpu`: Number of CPU units for the task. See the [Amazon ECS docs](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-cpu-memory-error.html) for valid CPU values.
+* `memory`: Amount of memory in MiB used by the task. See the [Amazon ECS docs](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-cpu-memory-error.html) for valid memory values.
+* `count`: Can be specified either as a number or a map. If you specify a number:
+  ```yaml
+  count: 5
+  ```
+  The service will set the desired count to 5 and maintain 5 tasks in your service.
+
+  Alternatively, you can specify a map for setting up autoscaling:
+  ```yaml
+  count:
+    range: 1-10
+    cpu_percentage: 70
+    memory_percentage: 80
+  ```
+  * `range`: Specify a minimum and maximum bound for the number of tasks your service should maintain. 
+  * `cpu_percentage`: Scale up or down based on the average CPU your service should maintain.
+  * `memory_percentage`: Scale up or down based on the average memory your service should maintain.
+
+* `variables`: Map of key-value pairs that represents environment variables that will be passed to your service. Copilot will include a number of environment variables by default for you.
+* `secrets`: Map of key-value pairs that represents secret values from [AWS Systems Manager Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) that will passed to your service as environment variables securely. 
+* `environments`: The environment section lets you overwrite any value in your manifest based on the environment you're in. In the example manifest above, we're overriding the count parameter so that we can run 2 copies of our service in our prod environment.
