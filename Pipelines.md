@@ -88,6 +88,7 @@ stages:
         - echo "woo! Tests passed"
     - # The name of the environment to deploy to.
       name: prod
+      # requires_approval: true
 ```
 
 There are 3 main parts of this file, the name field, which is the name of your CodePipeline, the source section, which details the GitHub repository and branch to track, and the stages section, which lists the environments you want this pipeline to deploy to. You can update this any time, but you must run `copilot pipeline update` afterwards.
