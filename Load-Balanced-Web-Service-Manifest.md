@@ -15,8 +15,10 @@ http:
   # Requests to this path will be forwarded to your service. 
   # To match all requests you can use the "/" path. 
   path: '/'
+
   # You can specify a custom health check path. The default is "/"
   # healthcheck: "/"
+
   # You can specify whether to enable sticky sessions.
   # stickiness: true
 
