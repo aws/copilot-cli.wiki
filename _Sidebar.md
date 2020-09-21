@@ -9,6 +9,8 @@ __Copilot CLI__
 * [Credentials](Credentials)
 * [Service Types](Service-Types)
 * [Manifests](Manifests)
+  * [Load Balanced Web Service](https://github.com/aws/copilot-cli/wiki/Load-Balanced-Web-Service-Manifest)
+  * [Backend Service](https://github.com/aws/copilot-cli/wiki/Backend-Service-Manifest)
 
 __Developing__
 * [Environment Vars](https://github.com/aws/amazon-ecs-cli-v2/wiki/Developing-With-Environment-Variables)
