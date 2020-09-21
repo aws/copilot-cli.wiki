@@ -41,7 +41,7 @@ environments:
 ```
 
 * `name`: The name of your service.
-* `type`: The architecture type for your service. [Backend services](https://github.com/aws/copilot-cli/wiki/Service-Types#load-balanced-web-service) is an internet-facing service that's behind a load balancer, orchestrated by Amazon ECS on AWS Fargate.
+* `type`: The architecture type for your service. A [Load balanced web service](https://github.com/aws/copilot-cli/wiki/Service-Types#load-balanced-web-service) is an internet-facing service that's behind a load balancer, orchestrated by Amazon ECS on AWS Fargate.
 * `image`: The image section contains parameters relating to the Docker build configuration and exposed port.
   * `build`: Can be specified either as a string or a map. If you specify a simple string, Copilot interprets it as the path to your Dockerfile. It will assume that the dirname of the string you specify should be the build context. The manifest:
     ```yaml
