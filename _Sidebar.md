@@ -11,7 +11,7 @@ __Copilot CLI__
 * [Manifests](Manifests)
   * [Load Balanced Web Service](Load-Balanced-Web-Service-Manifest)
   * [Backend Service](Backend-Service-Manifest)
-  * [Pipeline Manifest](Pipeline-Manifest)
+  * [Pipeline](Pipeline-Manifest)
 
 __Developing__
 * [Environment Vars](https://github.com/aws/amazon-ecs-cli-v2/wiki/Developing-With-Environment-Variables)
