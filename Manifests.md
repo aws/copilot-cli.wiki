@@ -46,11 +46,11 @@ environments:
 ```
 
 
-### Image
+### `image`
 
 The image section contains parameters relating to the Docker build configuration and exposed port.
 
-#### build
+#### `build`
 `build` can be specified either as a string or a map. If you specify a simple string, Copilot interprets it as the path to your Dockerfile. It will assume that the dirname of the string you specify should be the build context. The manifest:
 ```yaml
 image:
@@ -79,28 +79,30 @@ You can also omit fields and Copilot will do its best to understand what you mea
 
 All paths are relative to your workspace root. 
 
-#### port
+#### `port`
 For a Load Balanced Web Service, the port is where traffic is forwarded to. Copilot will auto-populate this field if there's an `EXPOSE` command in your Dockerfile.
 
-### HTTP
+### `http`
 
 The HTTP section is unique to the Load Balanced Web Service type. When a request comes to the load balancer, traffic will be fowraded to this service if the path matches '/' - meaning any traffic will be forwarded to this service. You could update this so that only traffic to the _front-end_ path would be routed to this service by updating the path to be `path: 'front-end'`.
 
 There's also an optional health check path. This path is invoked every couple of seconds so that the load balancer can ensure your service is healthy. By default the health check path is `/` - but this can be changed to anything.
 
-### Scaling
+### `count`
 
-The next sectionin includes the resources allocated to your service. Load Balanced Web Services are run on AWS Fargate, meaning all you have to do is say how much CPU and memory your service needs. This section also includes how many coppies of your service you want up and running. By default, only one copy of your service is spun up, but that number can be increased to handle more load.
+### `memory`
 
-### Variables
+### `cpu`
+
+### `variables`
 
 The variable section includes environment variables that will be passed to your service. There are a number of environment variables that are passed in by default.
 
-### Secrets
+### `secrets`
 
 The secrets section lets you pass in secret values to your service as environment variables, securely. In this example, the environment variable `GITHUB_TOKEN` will be set in your service and the value will be extracted from an AWS SSM Parameter named `GH_SECRET_TOKEN`.
 
-### Environments
+### `environments`
 
 The environment section lets you overwrite any value in your manifest based on the environment you're in. In the example manifest above, we're overriding the _count_ parameter so that we can run 2 coppies of our service in or _prod_ environment.
 
