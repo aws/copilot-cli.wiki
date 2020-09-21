@@ -6,3 +6,4 @@ Manifest files are stored under the `copilot/<your service name>/` directory.
 
 * [Specification](https://github.com/aws/copilot-cli/wiki/Load-Balanced-Web-Service-Manifest) for load balanced web services.
 * [Specification](https://github.com/aws/copilot-cli/wiki/Backend-Service-Manifest) for backend services.
+* [Specification](Pipeline-Manifest) for pipelines.
