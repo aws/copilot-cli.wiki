@@ -22,6 +22,7 @@ $ copilot svc logs
                             Defaults to all logs. Only one of start-time / since may be used.
       --start-time string   Optional. Only return logs after a specific date (RFC3339).
                             Defaults to all logs. Only one of start-time / since may be used.
+      --tasks strings       Optional. Only return logs from specific task IDs.
 ```
 
 ## Examples 
