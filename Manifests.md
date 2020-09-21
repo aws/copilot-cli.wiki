@@ -45,6 +45,65 @@ environments:
     count: 2               # Number of tasks to run for the "test" environment.
 ```
 
+
+### Image
+
+The image section contains parameters relating to the Docker build configuration and exposed port.
+
+#### build
+`build` can be specified either as a string or a map. If you specify a simple string, Copilot interprets it as the path to your Dockerfile. It will assume that the dirname of the string you specify should be the build context. The manifest:
+```yaml
+image:
+  build: path/to/dockerfile
+```
+will result in the following call to `docker build`:
+
+`$ docker build --file path/to/dockerfile path/to`
+
+You can also specify `build` as a map:
+```yaml
+image:
+  build:
+    dockerfile: path/to/dockerfile
+    context: context/dir
+    args:
+      key: value
+```
+In this case, copilot will use the context directory you specified and convert the key-value pairs under `args` to `--build-arg` overrides. The equivalent `docker build` call will be:
+
+`$ docker build --file path/to/dockerfile --build-arg key=value context/dir`
+
+In this case, you can see that Copilot will default to building your Docker image in the context directory you specify. 
+
+You can also omit fields and Copilot will do its best to understand what you mean. For example, if you specify `context` but not `dockerfile`, Copilot will run Docker in the context directory and assume that your Dockerfile is named "Dockerfile." If you specify `dockerfile` but no `context`, Copilot assumes you want to run Docker in the directory that contains `dockerfile`.
+
+All paths are relative to your workspace root. 
+
+#### port
+For a Load Balanced Web Service, the port is where traffic is forwarded to. Copilot will auto-populate this field if there's an `EXPOSE` command in your Dockerfile.
+
+### HTTP
+
+The HTTP section is unique to the Load Balanced Web Service type. When a request comes to the load balancer, traffic will be fowraded to this service if the path matches '/' - meaning any traffic will be forwarded to this service. You could update this so that only traffic to the _front-end_ path would be routed to this service by updating the path to be `path: 'front-end'`.
+
+There's also an optional health check path. This path is invoked every couple of seconds so that the load balancer can ensure your service is healthy. By default the health check path is `/` - but this can be changed to anything.
+
+### Scaling
+
+The next sectionin includes the resources allocated to your service. Load Balanced Web Services are run on AWS Fargate, meaning all you have to do is say how much CPU and memory your service needs. This section also includes how many coppies of your service you want up and running. By default, only one copy of your service is spun up, but that number can be increased to handle more load.
+
+### Variables
+
+The variable section includes environment variables that will be passed to your service. There are a number of environment variables that are passed in by default.
+
+### Secrets
+
+The secrets section lets you pass in secret values to your service as environment variables, securely. In this example, the environment variable `GITHUB_TOKEN` will be set in your service and the value will be extracted from an AWS SSM Parameter named `GH_SECRET_TOKEN`.
+
+### Environments
+
+The environment section lets you overwrite any value in your manifest based on the environment you're in. In the example manifest above, we're overriding the _count_ parameter so that we can run 2 coppies of our service in or _prod_ environment.
+
 ## Backend Service
 List of all available properties for a `'Backend Service'` manifest.
 ```yaml
