@@ -92,7 +92,7 @@ There's also an optional health check path. This path is invoked every couple of
 
 The count section specifies the number of tasks that should be running in your service. You can either 1) specify the exact number of tasks you want; 2) specify a range number of tasks with auto scaling policies in the following format:
 
-```
+``` yaml
 count:
   range: 1-10
   cpu_percentage: 70
