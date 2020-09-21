@@ -1,4 +1,3 @@
-## Backend Service
 List of all available properties for a `'Backend Service'` manifest.
 ```yaml
 # Your service name will be used in naming your resources like log groups, ECS services, etc.
@@ -17,7 +16,7 @@ image:
   healthcheck:
     # The command the container runs to determine if it's healthy.
     command: ["CMD-SHELL", "curl -f http://localhost:8080 || exit 1"]
-    interval: 10s     # Time period between healthchecks. Default is 10 if omitted.
+    interval: 10s     # Time period between healthchecks. Default is 10s if omitted.
     retries: 2        # Number of times to retry before container is deemed unhealthy. Default is 2 if omitted.
     timeout: 5s       # How long to wait before considering the healthcheck failed. Default is 5s if omitted.
     start_period: 0s  # Grace period within which to provide containers time to bootstrap before failed health checks count towards the maximum number of retries. Default is 0s if omitted.
@@ -40,3 +39,35 @@ environments:
   test:
     count: 2               # Number of tasks to run for the "test" environment.
 ```
+* `name`: The name of your service.
+* `type`: The architecture type for your service. [Backend services](https://github.com/aws/copilot-cli/wiki/Service-Types#backend-service) is not reachable from the internet, but can be reached with service discovery from your other services.
+* `image`: The image section contains parameters relating to the Docker build configuration and exposed port.
+  * `build`: Can be specified either as a string or a map. If you specify a simple string, Copilot interprets it as the path to your Dockerfile. It will assume that the dirname of the string you specify should be the build context. The manifest:
+    ```yaml
+    image:
+      build: path/to/dockerfile
+    ```
+    will result in the following call to docker build: `$ docker build --file path/to/dockerfile path/to` 
+
+    You can also specify build as a map:
+    ```yaml
+    image:
+      build:
+       dockerfile: path/to/dockerfile
+       context: context/dir
+       args:
+         key: value
+    ```
+    In this case, copilot will use the context directory you specified and convert the key-value pairs under args to --build-arg overrides. The equivalent docker build call will be: `$ docker build --file path/to/dockerfile --build-arg key=value context/dir`.
+
+    You can also omit fields and Copilot will do its best to understand what you mean. For example, if you specify `context` but not `dockerfile`, Copilot will run Docker in the context directory and assume that your Dockerfile is named "Dockerfile." If you specify `dockerfile` but no `context`, Copilot assumes you want to run Docker in the directory that contains `dockerfile`.
+ 
+    All paths are relative to your workspace root. 
+
+  * `port`: The port exposed in your Dockerfile. Copilot should parse this value for you.
+  * `healtcheck`: Optional configuration for container healthchecks.
+    * `command`: The command to run to determine if the container is healthy.
+    * `interval`: Time period between healthchecks in seconds. Default is 10s.
+    * `retries`:  Number of times to retry before container is deemed unhealthy. Default is 2.
+    * `timeout`: How long to wait before considering the healthcheck failed in seconds. Default is 5s.
+    * `start_period`: Grace period within which to provide containers time to bootstrap before failed health checks count towards the maximum number of retries. Default is 0s.
