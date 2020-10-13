@@ -52,4 +52,3 @@ __Commands__
         * [`update`](pipeline-update-command)
         * [`show`](pipeline-show-command)
         * [`status`](pipeline-status-command)
-        * [`delete`](pipeline-delete-command)
