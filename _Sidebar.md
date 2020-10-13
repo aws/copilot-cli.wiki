@@ -59,4 +59,3 @@ __Commands__
         * [`init`](storage-init-command)
 * Settings ⚙️
     * [`version`](version-command)
-    * [`completion`](completion-command)
