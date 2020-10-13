@@ -50,4 +50,3 @@ __Commands__
     * pipeline
         * [`init`](pipeline-init-command)
         * [`update`](pipeline-update-command)
-        * [`show`](pipeline-show-command)
