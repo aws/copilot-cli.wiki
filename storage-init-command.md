@@ -1,1 +1,1 @@
-➡️ moved to https://aws.github.io/copilot-cli/docs/commands/storage-init/
+➡️ Moved to https://aws.github.io/copilot-cli/docs/commands/storage-init/
