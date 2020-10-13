@@ -24,9 +24,3 @@ __Commands__
 
 * Getting Started 🌱
     * [`init`](init-command)
-* Develop ✨
-    * app
-        * [`init`](app-init-command)
-        * [`ls`](app-ls-command)
-        * [`show`](app-show-command)
-        * [`delete`](app-delete-command)
