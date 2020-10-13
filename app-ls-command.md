@@ -1,1 +1,1 @@
-➡️ Moved to https://aws.github.io/copilot-cli/docs/commands/app-show/
+➡️ Moved to https://aws.github.io/copilot-cli/docs/commands/app-ls/
