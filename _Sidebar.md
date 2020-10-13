@@ -43,4 +43,3 @@ __Commands__
         * [`status`](svc-status-command)
         * [`package`](svc-package-command)
         * [`deploy`](svc-deploy-command)
-        * [`delete`](svc-delete-command)
