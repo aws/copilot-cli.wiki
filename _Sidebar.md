@@ -49,4 +49,3 @@ __Commands__
 * Release 🚀
     * pipeline
         * [`init`](pipeline-init-command)
-        * [`update`](pipeline-update-command)
