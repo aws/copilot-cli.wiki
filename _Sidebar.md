@@ -1,0 +1,1 @@
+Moved to https://aws.github.io/copilot-cli/
