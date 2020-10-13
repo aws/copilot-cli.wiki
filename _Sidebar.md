@@ -46,6 +46,3 @@ __Commands__
         * [`delete`](svc-delete-command)
     * task
         * [`run`](task-run-command)
-* Release 🚀
-    * pipeline
-        * [`init`](pipeline-init-command)
