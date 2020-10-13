@@ -35,11 +35,3 @@ __Commands__
         * [`ls`](env-ls-command)
         * [`show`](env-show-command)
         * [`delete`](env-delete-command)
-    * svc
-        * [`init`](svc-init-command)
-        * [`show`](svc-show-command)
-        * [`ls`](svc-ls-command)
-        * [`logs`](svc-logs-command)
-        * [`status`](svc-status-command)
-        * [`package`](svc-package-command)
-        * [`deploy`](svc-deploy-command)
