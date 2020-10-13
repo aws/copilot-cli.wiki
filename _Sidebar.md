@@ -30,8 +30,3 @@ __Commands__
         * [`ls`](app-ls-command)
         * [`show`](app-show-command)
         * [`delete`](app-delete-command)
-    * env
-        * [`init`](env-init-command)
-        * [`ls`](env-ls-command)
-        * [`show`](env-show-command)
-        * [`delete`](env-delete-command)
