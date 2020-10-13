@@ -1,1 +1,1 @@
-Moved to https://aws.github.io/copilot-cli/docs/commands/version/
+➡️ Moved to https://aws.github.io/copilot-cli/docs/commands/version/
