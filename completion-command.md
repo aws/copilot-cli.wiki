@@ -1,1 +1,1 @@
-Moved to https://aws.github.io/copilot-cli/docs/commands/completion/
+➡️ Moved to https://aws.github.io/copilot-cli/docs/commands/completion/
