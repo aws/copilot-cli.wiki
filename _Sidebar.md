@@ -6,7 +6,3 @@ __Copilot CLI__
   * [Environments](Environments)
   * [Services](Services)
   * [Pipelines](Pipelines)
-* [Manifests](Manifests)
-  * [Load Balanced Web Service](Load-Balanced-Web-Service-Manifest)
-  * [Backend Service](Backend-Service-Manifest)
-  * [Pipeline](Pipeline-Manifest)
