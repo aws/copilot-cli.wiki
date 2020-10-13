@@ -19,8 +19,3 @@ __Developing__
 * [Service Discovery](Developing-With-Service-Discovery)
 * [Additional AWS Resources](https://github.com/aws/amazon-ecs-cli-v2/wiki/Additional-AWS-Resources)
 * [Sidecars](Sidecars)
-
-__Commands__
-
-* Getting Started 🌱
-    * [`init`](init-command)
