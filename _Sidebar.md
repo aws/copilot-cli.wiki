@@ -57,5 +57,3 @@ __Commands__
 * Addons 🧸
     * storage
         * [`init`](storage-init-command)
-* Settings ⚙️
-    * [`version`](version-command)
