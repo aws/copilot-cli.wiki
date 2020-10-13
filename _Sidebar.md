@@ -51,4 +51,3 @@ __Commands__
         * [`init`](pipeline-init-command)
         * [`update`](pipeline-update-command)
         * [`show`](pipeline-show-command)
-        * [`status`](pipeline-status-command)
