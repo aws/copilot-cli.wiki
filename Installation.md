@@ -1,1 +1,1 @@
-➡️ Moved to https://aws.github.io/copilot-cli/docs/installing/
+➡️ Moved to https://aws.github.io/copilot-cli/docs/getting-started/install/
