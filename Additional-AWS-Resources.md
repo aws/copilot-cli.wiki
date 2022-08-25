@@ -1,1 +1,1 @@
-➡️ Moved to https://aws.github.io/copilot-cli/docs/developing/additional-aws-resources/
+➡️ Moved to https://aws.github.io/copilot-cli/docs/developing/addons/modeling/
